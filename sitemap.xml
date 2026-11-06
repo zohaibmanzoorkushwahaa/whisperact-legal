@@ -2,46 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://whisperact.com/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://whisperact.com/privacy</loc>
+    <loc>https://whisperact.com/privacy/</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whisperact.com/support</loc>
+    <loc>https://whisperact.com/support/</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whisperact.com/terms</loc>
-    <lastmod>2026-06-13</lastmod>
+    <loc>https://whisperact.com/terms/</loc>
+    <lastmod>2026-10-21</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://whisperact.com/roadmap</loc>
+    <loc>https://whisperact.com/roadmap/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whisperact.com/blog/</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://whisperact.com/blog</loc>
-    <lastmod>2026-07-13</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whisperact.com/blog/voice-notes-to-tasks-iphone</loc>
+    <loc>https://whisperact.com/blog/voice-notes-to-tasks-iphone/</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://whisperact.com/blog/best-ai-transcription-apps-2026</loc>
+    <loc>https://whisperact.com/blog/best-ai-transcription-apps-2026/</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://whisperact.com/blog/voice-memo-to-apple-reminders-calendar</loc>
+    <loc>https://whisperact.com/blog/voice-memo-to-apple-reminders-calendar/</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.8</priority>
   </url>

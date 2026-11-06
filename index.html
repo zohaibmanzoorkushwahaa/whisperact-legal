@@ -61,68 +61,65 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "WhisperAct",
-    "operatingSystem": "iOS 26.0 or later, iPadOS 26.0 or later",
-    "applicationCategory": "ProductivityApplication",
-    "url": "https://whisperact.com/",
-    "downloadUrl": "https://apps.apple.com/app/id6776684339",
-    "description": "Voice task planner for iPhone and iPad. Talk or type a memo and WhisperAct turns it into reminders, calendar events and to-dos that you review before they are saved to Apple Reminders and Apple Calendar.",
-    "image": "https://whisperact.com/og.png",
-    "screenshot": [
-      "https://whisperact.com/screens/review-hero-800.webp",
-      "https://whisperact.com/screens/plan-upcoming-800.webp",
-      "https://whisperact.com/screens/record-idle-800.webp",
-      "https://whisperact.com/screens/review-decision-800.webp"
-    ],
-    "inLanguage": ["en", "es"],
-    "featureList": [
-      "Turn a spoken or typed memo into reminders, calendar events and to-dos",
-      "Review items before they are saved",
-      "Save reminders to Apple Reminders and events to Apple Calendar",
-      "Record in 15 languages",
-      "Plan view with Today, Upcoming and Inbox",
-      "Daily Review and Daily Digest"
-    ],
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": "0",
-      "highPrice": "99.99",
-      "offerCount": "4"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "WhisperAct",
-      "url": "https://whisperact.com/",
-      "logo": "https://whisperact.com/icon.png"
-    }
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "WhisperAct",
-    "url": "https://whisperact.com/",
-    "logo": "https://whisperact.com/icon.png",
-    "sameAs": [
-      "https://www.instagram.com/whisperact_/"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://whisperact.com/#website",
+        "name": "WhisperAct",
+        "url": "https://whisperact.com/",
+        "publisher": {
+          "@id": "https://whisperact.com/#developer"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://whisperact.com/#developer",
+        "name": "Zohaib Manzoor Kushwaha"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://whisperact.com/#app",
+        "name": "WhisperAct",
+        "operatingSystem": "iOS 26.0 or later, iPadOS 26.0 or later",
+        "applicationCategory": "ProductivityApplication",
+        "url": "https://whisperact.com/",
+        "downloadUrl": "https://apps.apple.com/app/id6776684339",
+        "description": "Voice task planner for iPhone and iPad. Talk or type a memo and WhisperAct turns it into reminders, calendar events and to-dos that you review before they are saved to Apple Reminders and Apple Calendar.",
+        "image": "https://whisperact.com/og.png",
+        "screenshot": [
+          "https://whisperact.com/screens/review-hero-800.webp",
+          "https://whisperact.com/screens/plan-upcoming-800.webp",
+          "https://whisperact.com/screens/record-idle-800.webp",
+          "https://whisperact.com/screens/review-decision-800.webp"
+        ],
+        "inLanguage": [
+          "en",
+          "es"
+        ],
+        "featureList": [
+          "Turn a spoken or typed memo into reminders, calendar events and to-dos",
+          "Review items before they are saved",
+          "Save reminders to Apple Reminders and events to Apple Calendar",
+          "Record in 15 languages",
+          "Plan view with Today, Upcoming and Inbox",
+          "Daily Review and Daily Digest"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@id": "https://whisperact.com/#developer"
+        },
+        "publisher": {
+          "@id": "https://whisperact.com/#developer"
+        },
+        "sameAs": [
+          "https://www.instagram.com/whisperact_/"
+        ]
+      }
     ]
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "WhisperAct",
-    "url": "https://whisperact.com/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "WhisperAct"
-    }
   }
   </script>
 </head>
@@ -146,9 +143,9 @@
           <li><a href="/#how">How it works</a></li>
           <li><a href="/#features">Features</a></li>
           <li><a href="/#pricing">Pricing</a></li>
-          <li><a href="/support">Support</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/roadmap">Roadmap</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/roadmap/">Roadmap</a></li>
         </ul>
       </nav>
       <div class="header-actions">
@@ -610,7 +607,7 @@
           </ul>
         </article>
       </div>
-      <p class="privacy-more"><a class="text-link" href="/privacy">Read the Privacy Policy, including how long each provider keeps data <span aria-hidden="true">→</span></a></p>
+      <p class="privacy-more"><a class="text-link" href="/privacy/">Read the Privacy Policy, including how long each provider keeps data <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -646,14 +643,14 @@
             <li><a href="/#how">How it works</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#pricing">Pricing</a></li>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="/roadmap">Roadmap</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/roadmap/">Roadmap</a></li>
           </ul>
         </div>
         <div>
           <h2>Help</h2>
           <ul>
-            <li><a href="/support">Support &amp; FAQ</a></li>
+            <li><a href="/support/">Support &amp; FAQ</a></li>
             <li><a href="mailto:support@whisperact.com">Email support</a></li>
             <li><a href="https://www.instagram.com/whisperact_/" target="_blank" rel="noopener">Instagram @whisperact_</a></li>
           </ul>
@@ -661,8 +658,8 @@
         <div>
           <h2>Legal</h2>
           <ul>
-            <li><a href="/privacy">Privacy Policy</a></li>
-            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
           </ul>
         </div>
       </nav>
