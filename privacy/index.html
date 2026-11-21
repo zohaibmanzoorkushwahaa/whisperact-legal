@@ -103,7 +103,7 @@
       <div class="prose-column">
       <p class="page-badge">Privacy Policy</p>
       <h1>Your privacy,<br>protected.</h1>
-      <p class="page-meta">Last updated: October 21, 2026 &nbsp;·&nbsp; Effective: August 18, 2026 &nbsp;·&nbsp; Questions? <a href="mailto:support@whisperact.com">support@whisperact.com</a></p>
+      <p class="page-meta">Last updated: November 21, 2026 &nbsp;·&nbsp; Effective: August 18, 2026 &nbsp;·&nbsp; Questions? <a href="mailto:support@whisperact.com">support@whisperact.com</a></p>
       <div class="lead-box">
         <p>No accounts. No ads. No cross-app tracking. We never sell your personal data. WhisperAct has no servers of its own for your content. Your memos live on your device and in your private iCloud account — not ours. Online transcription and AI extraction send content to the processing providers described below.</p>
       </div>
@@ -131,43 +131,48 @@
       <p>The App contains no advertising SDK and does not use analytics data to track you across other companies' apps or websites.</p>
 
       <h2>3. Voice Recordings</h2>
-      <p>Audio is recorded entirely on your device using your device's microphone. The audio file is used solely to produce a text transcript and is deleted immediately after transcription completes. WhisperAct does not upload, retain, or transmit your raw audio to any server operated by WhisperAct.</p>
-      <p>For non-English recordings (any of the supported languages other than English), the audio file and the selected language are transmitted to Groq's speech-to-text API (api.groq.com) for transcription. Groq processes the audio and returns a text transcript. Groq's <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">published data policy</a> states that it does not retain inference data by default. Without further settings, Groq may log inputs and outputs for up to 30 days to troubleshoot reliability errors or investigate suspected abuse. Since October 2026, WhisperAct has enabled Groq's Zero Data Retention setting for the Groq organizations the App uses; under that setting, Groq states that it does not retain customer data for reliability or abuse monitoring either. See also Groq's <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+      <p>Audio is recorded entirely on your device using your device's microphone. The audio file is used solely to produce a text transcript. It stays on your device until its memo is saved, or until you retry or discard a recording that could not be processed, and is then deleted. WhisperAct does not upload, retain, or transmit your raw audio to any server operated by WhisperAct.</p>
+      <p>For non-English recordings (any of the supported languages other than English), the audio file and the selected language are transmitted to Groq's speech-to-text API (api.groq.com) for transcription. Groq processes the audio and returns a text transcript. Groq's <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">published data policy</a> states that it does not retain inference data by default. Without further settings, Groq may log inputs and outputs for up to 30 days to troubleshoot reliability errors or investigate suspected abuse. Since October 2026, WhisperAct has enabled Groq's Zero Data Retention setting for the Groq organizations the App uses; under that setting, Groq states that it does not retain customer data for reliability or abuse monitoring either. See also Groq's <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>. In China mainland, Hong Kong, and Macau, Tencent Cloud is used instead (Section 6).</p>
 
       <h2>4. Transcription</h2>
       <p>Transcription is handled differently depending on your language selection and device:</p>
       <ul>
         <li><strong>English on supported iOS 26 devices:</strong> Transcription runs entirely on-device using Apple's on-device speech engine (SpeechTranscriber). Your audio never leaves your device in this path.</li>
         <li><strong>English on other devices or as a fallback:</strong> Transcription may use Apple's speech recognition servers — the same infrastructure that powers Siri and Dictation — governed by Apple's Privacy Policy. WhisperAct does not receive, store, or process the audio in this path; it is handled end-to-end by Apple.</li>
-        <li><strong>Non-English languages (Urdu, Arabic, Spanish, French, Portuguese, German, Greek, Turkish, Russian, Indonesian, Italian, Polish, Korean, Japanese):</strong> The audio file is sent to Groq's Whisper API for transcription when an internet connection is available. Groq's data handling is described in Section 3. Transcription is unavailable for these languages when offline.</li>
+        <li><strong>Non-English languages (Urdu, Arabic, Spanish, French, Portuguese, German, Greek, Turkish, Russian, Indonesian, Italian, Polish, Korean, Japanese, Chinese):</strong> The audio file is sent to Groq's Whisper API for transcription when an internet connection is available. Groq's data handling is described in Section 3. In China mainland, Hong Kong, and Macau, Tencent Cloud is used instead (Section 6). Transcription is unavailable for these languages when offline.</li>
       </ul>
 
       <h2>5. Task and Event Extraction (AI)</h2>
-      <p>When you are online, the text you submit or the transcript — not the audio — is sent to AI processing providers to identify tasks, reminders, and calendar events. In version 4.0.0 and later, WhisperAct uses OpenAI and Cerebras to turn submitted text or transcripts into tasks, reminders, and events. Cerebras may process a request when OpenAI cannot complete it.</p>
+      <p>When you are online, the text you submit or the transcript — not the audio — is sent to AI processing providers to identify tasks, reminders, and calendar events. In version 4.0.0 and later, WhisperAct uses OpenAI and Cerebras to turn submitted text or transcripts into tasks, reminders, and events. Cerebras may process a request when OpenAI cannot complete it. In China mainland, Hong Kong, and Macau, Tencent Cloud is used instead (Section 6).</p>
       <p>In these versions, an extraction request contains the submitted text or transcript, processing instructions and a response format, the current date and time, your time zone, language information, and your configured time preferences. For some requests, WhisperAct also asks OpenAI to verify the result; that request contains the original transcript, candidate titles, and schedule summaries. WhisperAct has no user accounts and does not add your name or Apple ID to these requests. However, memo content can include personal information you choose to say or type, such as names, places, or appointment details, and that content is sent as part of the request. As with any internet request, providers also receive technical connection data such as your IP address.</p>
       <p><strong>OpenAI.</strong> In WhisperAct's OpenAI organization, sharing data with OpenAI for model training is disabled, and the App sends extraction requests with response storage turned off (store: false), so OpenAI does not keep the response as stored application state. These settings do not mean zero retention. OpenAI's standard abuse-monitoring retention applies: under its <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">API data policy</a>, OpenAI keeps abuse-monitoring logs, which can include prompts and responses, for up to 30 days, unless longer retention is required by law or reasonably necessary to protect its services or others from harm.</p>
       <p><strong>Cerebras.</strong> Cerebras <a href="https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data" target="_blank" rel="noopener">states</a> that it does not retain prompts, API requests, or responses, and keeps only account and usage information needed to operate its service. See also the <a href="https://www.cerebras.ai/privacy-policy" target="_blank" rel="noopener">Cerebras Privacy Policy</a>.</p>
       <p><strong>Earlier versions.</strong> In versions earlier than 4.0.0, online extraction sent the transcript and date and time context to Groq's language model API, and some requests were processed by <a href="https://docs.fireworks.ai/guides/security_compliance/data_handling" target="_blank" rel="noopener">Fireworks AI</a> instead. Groq's data handling is described in Section 3.</p>
       <p>When you are offline, or as a fallback, AI extraction runs entirely on-device using Apple Intelligence or a built-in keyword analysis engine. No data leaves your device in this path.</p>
-      <p><strong>How we use these providers.</strong> Groq, OpenAI, and Cerebras receive this content only so they can perform the transcription or extraction you request and return the result to the App. They act as WhisperAct's service providers, under their own terms and the retention practices described in Sections 3, 5, and 9. We do not sell your personal data, and we do not share it with these or any other third parties for advertising or profiling. We use only providers whose terms provide protection for this data equal to or greater than the protection described in this policy.</p>
+      <p><strong>How we use these providers.</strong> Groq, OpenAI, Cerebras, and Tencent Cloud receive this content only so they can perform the transcription or extraction you request and return the result to the App. They act as WhisperAct's service providers, under their own terms and the retention practices described in Sections 3, 5, 6, and 10. We do not sell your personal data, and we do not share it with these or any other third parties for advertising or profiling. We use only providers whose terms provide protection for this data equal to or greater than the protection described in this policy.</p>
 
-      <h2>6. Memos, Tasks, and Calendar Data</h2>
+      <h2>6. Tencent Cloud (China Mainland, Hong Kong, and Macau)</h2>
+      <p>From version 4.0.5, if your iPhone's time zone and Region setting, or the country or region you choose in the App, point to China mainland, Hong Kong, or Macau, online transcription and AI extraction use <strong>Tencent Cloud</strong> instead of Groq, OpenAI, and Cerebras. Your location is not used, and your choice stays on your device.</p>
+      <p>Tencent Cloud receives the same content those providers would: Chinese audio for transcription, and your text or transcript for extraction. Tencent <a href="https://www.tencentcloud.com/document/product/1300/78950" target="_blank" rel="noopener">does not use this data for training</a> and generally <a href="https://www.tencentcloud.com/document/product/1300/78953" target="_blank" rel="noopener">keeps it for up to 30 days</a>. It may also review content to detect misuse and process it outside your country (<a href="https://www.tencentcloud.com/document/product/301/74049" target="_blank" rel="noopener">AI Service Terms</a>).</p>
+
+      <h2>7. Memos, Tasks, and Calendar Data</h2>
       <p>All memos and tasks are stored locally on your device using SwiftData. If you subscribe to WhisperAct Pro, your data is synced to your private iCloud database via Apple's CloudKit framework. This data is stored in your personal Apple account and is not accessible to us. WhisperAct has no access to your iCloud content.</p>
+      <p>With WhisperAct Pro, some App settings (such as your day's times, appearance, and alert defaults) also sync through your private iCloud. We have no access to them.</p>
       <p>Reminders and calendar events are written directly to your device via Apple's EventKit framework and remain fully under your control within Apple's Reminders and Calendar applications.</p>
 
-      <h2>7. Analytics and Crash Diagnostics</h2>
-      <p><strong>Firebase Analytics.</strong> On physical devices in release builds, the App records a small set of product events using bounded labels, such as capture input type and AI engine, manual-item type and screen, Apple-sync failure category, review outcome, and paywall context. Custom events never include free text or memo content. Firebase also automatically processes app lifecycle and product-interaction events, an app-instance identifier, device/OS/app metadata, a broad geographic region derived from a masked IP address, and App Store purchase or subscription events.</p>
+      <h2>8. Analytics and Crash Diagnostics</h2>
+      <p><strong>Firebase Analytics.</strong> On physical devices in release builds, the App records a small set of product events using bounded labels, such as capture input type and AI engine, manual-item type and screen, Apple-sync failure category, review outcome, and paywall context. From version 4.0.5, they also include the processing route and broad service area a memo used, never your country. Custom events never include free text or memo content. Firebase also automatically processes app lifecycle and product-interaction events, an app-instance identifier, device/OS/app metadata, a broad geographic region derived from a masked IP address, and App Store purchase or subscription events.</p>
       <p>IDFV collection and advertising-personalisation signals are disabled. The App does not link AdSupport, does not access IDFA, and does not use Firebase data for advertising or cross-app tracking. Analytics collection is disabled in Debug builds and in the iOS Simulator.</p>
       <p><strong>Firebase Crashlytics.</strong> Crashlytics sends crash stack traces, app and device state, OS/app versions, a Firebase installation identifier, and related diagnostic data to help us find and fix crashes. We do not set a user ID or deliberately attach memo, transcript, task, note, place, or schedule content to crash reports.</p>
       <p>Firebase is operated by Google. See <a href="https://firebase.google.com/support/privacy/" target="_blank" rel="noopener">Firebase Privacy and Security</a> for its processing and retention information.</p>
 
-      <h2>8. Subscriptions and Purchases</h2>
+      <h2>9. Subscriptions and Purchases</h2>
       <p>All subscription purchases are processed by Apple through the App Store. WhisperAct does not receive payment card information or billing details. The App receives subscription transaction and product status needed to unlock Pro, and Firebase Analytics may automatically record purchase or subscription events as described above.</p>
 
       <hr />
 
       <span class="section-anchor">Third-party services</span>
-      <h2>9. Third-Party Services Summary</h2>
+      <h2>10. Third-Party Services Summary</h2>
 
       <div class="table-wrap" tabindex="0" role="region" aria-label="Third-party services summary table">
         <table>
@@ -205,8 +210,14 @@
               <td><a href="https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data" target="_blank" rel="noopener">Cerebras published policy</a>: prompts and responses not retained</td>
             </tr>
             <tr>
+              <td>Tencent Cloud</td>
+              <td>Chinese transcription and AI extraction in China mainland, Hong Kong, and Macau (version 4.0.5 and later)</td>
+              <td>Chinese audio; the same extraction requests sent to OpenAI</td>
+              <td>Up to 30 days; not used for training (<a href="https://www.tencentcloud.com/document/product/1300/78953" target="_blank" rel="noopener">Tencent terms</a>)</td>
+            </tr>
+            <tr>
               <td>Groq</td>
-              <td>Non-English audio transcription; AI extraction in versions earlier than 4.0.0</td>
+              <td>Non-English audio transcription (outside China mainland, Hong Kong, and Macau from version 4.0.5); AI extraction in versions earlier than 4.0.0</td>
               <td>Audio and selected language; for earlier-version extraction, the transcript and date and time context</td>
               <td>WhisperAct setting: Zero Data Retention enabled (since October 2026). <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Groq published policy</a>: not retained by default; with Zero Data Retention, no reliability or abuse-monitoring logs</td>
             </tr>
@@ -238,14 +249,14 @@
         </table>
       </div>
 
-      <h2>10. Data Retention and Deletion</h2>
-      <p>WhisperAct stores your memo and task content only on your device and, for Pro users, in your private iCloud account. We do not maintain copies of that content on any proprietary server. Limited analytics and crash-diagnostic data is retained by Google under Firebase's policies and configured retention controls. Content sent for online transcription or AI extraction is handled by those providers under the retention terms described in Sections 3, 5, and 9.</p>
+      <h2>11. Data Retention and Deletion</h2>
+      <p>WhisperAct stores your memo and task content only on your device and, for Pro users, in your private iCloud account. We do not maintain copies of that content on any proprietary server. Limited analytics and crash-diagnostic data is retained by Google under Firebase's policies and configured retention controls. Content sent for online transcription or AI extraction is handled by those providers under the retention terms described in Sections 3, 5, 6, and 10.</p>
       <p>To delete all your data, go to <strong>Settings → Delete All Data</strong> within the App. This permanently removes all memos and tasks from your device and iCloud. Deleting or reinstalling the App from your device also removes all locally stored data. Deleting content in WhisperAct does not automatically delete records that a processing provider may hold under its own retention terms.</p>
 
-      <h2>11. Children's Privacy</h2>
+      <h2>12. Children's Privacy</h2>
       <p>WhisperAct is not directed at children under the age of 13 (or under 16 in the EU/EEA, or the minimum age required in your country), and we do not knowingly collect personal information from children. If you believe a child below the applicable age has used the App, please contact us and we will take appropriate steps.</p>
 
-      <h2>12. Your Rights &amp; EU / EEA / UK Data Protection (GDPR)</h2>
+      <h2>13. Your Rights &amp; EU / EEA / UK Data Protection (GDPR)</h2>
       <p>WhisperAct keeps data on your device and in your private iCloud account, and does not store your memos, transcripts, or audio on any server we operate. The limited online processing described in this policy is covered below for users in the EU, EEA, and UK.</p>
 
       <p><strong>Legal bases for processing.</strong> Where the GDPR applies, we rely on:</p>
@@ -254,16 +265,16 @@
         <li><strong>Legitimate interests</strong> — to operate, secure, and maintain the App. We use no advertising, profiling, or behavioral tracking.</li>
       </ul>
 
-      <p><strong>International data transfers.</strong> When transcription (non-English) or AI task extraction is performed online, the relevant audio, text, or transcript is processed by the providers described in Sections 3, 5, and 9: <strong>Groq</strong> for transcription, and <strong>OpenAI</strong> and <strong>Cerebras</strong> for extraction in version 4.0.0 and later (Groq and Fireworks AI in earlier versions). Firebase Analytics and Crashlytics data is processed by <strong>Google</strong>. These services may process data outside the EU/EEA/UK, including in the United States, under their applicable data-transfer terms. See the provider links in Section 9 and <a href="https://firebase.google.com/support/privacy/" target="_blank" rel="noopener">Firebase Privacy and Security</a> for details.</p>
+      <p><strong>International data transfers.</strong> When transcription (non-English) or AI task extraction is performed online, the relevant audio, text, or transcript is processed by the providers described in Sections 3, 5, 6, and 10: <strong>Groq</strong> for transcription, and <strong>OpenAI</strong> and <strong>Cerebras</strong> for extraction in version 4.0.0 and later (Groq and Fireworks AI in earlier versions); and <strong>Tencent Cloud</strong> in China mainland, Hong Kong, and Macau. Firebase Analytics and Crashlytics data is processed by <strong>Google</strong>. These services may process data outside the EU/EEA/UK, including in the United States, under their applicable data-transfer terms. See the provider links in Section 10 and <a href="https://firebase.google.com/support/privacy/" target="_blank" rel="noopener">Firebase Privacy and Security</a> for details.</p>
 
-      <p><strong>Your rights.</strong> You have the right to access, rectify, erase, restrict, object to, and port your personal data. Because your memo and task content lives on your device and in your own iCloud account, you can exercise most of these rights directly in the App — edit or delete any item, or use <strong>Settings → Delete All Data</strong> (see Section 10). This does not delete records a processing provider may hold under its own retention terms. For analytics/diagnostic requests or anything else we can help with, email <a href="mailto:support@whisperact.com">support@whisperact.com</a>.</p>
+      <p><strong>Your rights.</strong> You have the right to access, rectify, erase, restrict, object to, and port your personal data. Because your memo and task content lives on your device and in your own iCloud account, you can exercise most of these rights directly in the App — edit or delete any item, or use <strong>Settings → Delete All Data</strong> (see Section 11). This does not delete records a processing provider may hold under its own retention terms. For analytics/diagnostic requests or anything else we can help with, email <a href="mailto:support@whisperact.com">support@whisperact.com</a>.</p>
 
       <p><strong>Right to complain.</strong> You also have the right to lodge a complaint with your local data protection supervisory authority in the EU, EEA, or UK.</p>
 
-      <h2>13. Changes to This Policy</h2>
+      <h2>14. Changes to This Policy</h2>
       <p>We may update this Privacy Policy from time to time. If we make material changes, we will update the "Last updated" date at the top of this page. Your continued use of the App after any such changes constitutes your acceptance of the revised policy. We encourage you to review this page periodically.</p>
 
-      <h2>14. Contact</h2>
+      <h2>15. Contact</h2>
       <p>If you have questions or concerns about this Privacy Policy, please contact us at <a href="mailto:support@whisperact.com">support@whisperact.com</a>.</p>
 
       <hr />
