@@ -104,7 +104,7 @@
   }
   </script>
 </head>
-<body>
+<body class="refined page-article">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -155,7 +155,8 @@
   <article>
     <header class="page-header article-header">
       <div class="shell">
-        <div class="prose-column">
+        <div class="article-grid">
+          <div class="article-head">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
@@ -167,28 +168,43 @@
           <p class="dek">Stop copying voice notes into your to-do list by hand. Talk for ten seconds and let one app sort what you said into tasks, reminders, and events — written straight into the Apple apps you already use.</p>
           <p class="byline">By the WhisperAct team · 5 min read · Updated November 2026</p>
         </div>
+        </div>
       </div>
     </header>
 
-    <div class="shell article-body">
+    <div class="shell article-body article-grid">
+      <nav class="article-toc" aria-label="On this page">
+        <p class="article-toc-title">On this page</p>
+        <ol>
+          <li><a href="#the-short-version">The short version</a></li>
+          <li><a href="#the-problem-with-voice-memos-and-even-siri">The problem with voice memos (and even Siri)</a></li>
+          <li><a href="#how-whisperact-turns-speech-into-structured-tasks">How WhisperAct turns speech into structured tasks</a></li>
+          <li><a href="#why-writes-directly-into-apple-apps-matters">Why "writes directly into Apple apps" matters</a></li>
+          <li><a href="#a-date-implies-a-deadline-a-reminder-needs-you-to-say-so">A date implies a deadline. A reminder needs you to say so.</a></li>
+          <li><a href="#built-for-how-people-actually-talk">Built for how people actually talk</a></li>
+          <li><a href="#no-account-required">No account required</a></li>
+          <li><a href="#capture-from-anywhere">Capture from anywhere</a></li>
+          <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+        </ol>
+      </nav>
       <div class="prose">
         <p class="intro-lede">You record a voice memo on your iPhone. It captures everything you said — perfectly. And then it just… sits there. An audio file waiting for you to listen back, figure out what you actually meant to do, and manually type it into Reminders or Calendar.</p>
 
         <p>That gap between "I said it" and "it's on my calendar" is where most to-do lists quietly fail. WhisperAct closes it.</p>
 
         <div class="tldr">
-          <h2>The short version</h2>
+          <h2 id="the-short-version">The short version</h2>
           <p>Record one natural voice note. WhisperAct transcribes it (on-device for English on supported iPhones), then uses AI to split it into <strong>tasks, reminders, and calendar events</strong> — writing the reminders into <strong>Apple Reminders</strong> and the events into <strong>Apple Calendar</strong> via EventKit. No command syntax, no copy-paste, no account.</p>
         </div>
 
-        <h2>The problem with voice memos (and even Siri)</h2>
+        <h2 id="the-problem-with-voice-memos-and-even-siri">The problem with voice memos (and even Siri)</h2>
         <p>Apple's own Voice Memos app is just a recorder. It transcribes, eventually, but it has no idea that "pick up the dry cleaning tomorrow and call mom at 6" actually contains two separate reminders with two separate times. You're still the one doing the parsing.</p>
 
         <p>Siri gets closer — you can say "remind me to call mom at 6" and it'll create a single reminder. But Siri can't handle a real voice memo: a 30-second ramble where you mention a task, a reminder, and a meeting time all in the same breath. It needs one clean command at a time, spoken in a structure it already expects.</p>
 
         <p>Real life doesn't talk like that. You think out loud. You mention three things in one breath while walking to your car. What you need isn't better dictation — it's something that listens to unstructured speech and figures out <em>what kind of thing</em> each part actually is.</p>
 
-        <h2>How WhisperAct turns speech into structured tasks</h2>
+        <h2 id="how-whisperact-turns-speech-into-structured-tasks">How WhisperAct turns speech into structured tasks</h2>
         <p>WhisperAct is built around a single idea: <strong>one voice memo can contain multiple types of action items, and the app should sort that out for you.</strong></p>
 
         <p>Here's what happens after you tap record and just talk:</p>
@@ -208,7 +224,7 @@
           <a class="btn btn-primary" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Try WhisperAct free →</a>
         </div>
 
-        <h2>Why "writes directly into Apple apps" matters</h2>
+        <h2 id="why-writes-directly-into-apple-apps-matters">Why "writes directly into Apple apps" matters</h2>
         <p>A lot of voice-note apps stop at transcription, or at best email you a cleaned-up summary you still have to act on. That's a text problem solved, not a task-management problem solved.</p>
 
         <p>Because WhisperAct's reminders and events <em>are</em> your Apple entries:</p>
@@ -221,23 +237,23 @@
 
         <p>You're not maintaining a second task list. You're just talking, and your <em>existing</em> Apple apps fill themselves in.</p>
 
-        <h2>A date implies a deadline. A reminder needs you to say so.</h2>
+        <h2 id="a-date-implies-a-deadline-a-reminder-needs-you-to-say-so">A date implies a deadline. A reminder needs you to say so.</h2>
         <p>One small but deliberate design choice: if you mention a date, WhisperAct treats it as a dated task by default. If you actually want an alert — something you'll be notified about — you have to say so explicitly ("remind me," "alert me"). This avoids the most common failure mode of AI task extraction: turning every passing mention of a date into a noisy notification you didn't ask for.</p>
 
-        <h2>Built for how people actually talk</h2>
+        <h2 id="built-for-how-people-actually-talk">Built for how people actually talk</h2>
         <p>Most voice-to-task tools are English-only and treat anything else as an edge case. WhisperAct records in 16 languages, including Urdu, Arabic and Chinese, so you’re not limited to English. Recordings in languages other than English are transcribed online, so they need an internet connection. Extracted items come back in the language you spoke, with any English words you mixed in kept exactly as you said them.</p>
 
-        <h2>No account required</h2>
+        <h2 id="no-account-required">No account required</h2>
         <p>WhisperAct doesn't run its own servers for your content and doesn't require an account. Your memos, tasks, and history live on your device, with iCloud sync across your own devices if you have Pro. There's no advertising or cross-app tracking; limited analytics and crash diagnostics exclude memo content.</p>
 
         <div class="callout">
           <p><strong>Honest privacy note:</strong> For English on supported iPhones, transcription happens fully on-device — that audio never leaves your phone. For the AI step that classifies items, the text of your memo is sent to third-party cloud AI, which also transcribes non-English audio. Retention depends on the service: some keep requests for up to 30 days to check for misuse, others keep nothing. Full details, with each service named, live at <a href="https://whisperact.com/privacy/">whisperact.com/privacy</a>.</p>
         </div>
 
-        <h2>Capture from anywhere</h2>
+        <h2 id="capture-from-anywhere">Capture from anywhere</h2>
         <p>You don't even need to open the app. Start a recording from Siri, the Action Button, Control Center, the Lock Screen, or Spotlight — and a Home Screen or Lock Screen widget shows today's agenda at a glance. The whole point is removing friction between having a thought and that thought becoming a real, scheduled item.</p>
 
-        <h2>Frequently asked questions</h2>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
         <div class="faq">
           <h3>Can a voice memo automatically create Apple Reminders and Calendar events?</h3>
           <p>Yes. WhisperAct listens to a single voice note, splits it into tasks, reminders, and events, and writes the reminders into Apple Reminders and the events into Apple Calendar via EventKit — no manual copying or command syntax.</p>
@@ -258,6 +274,21 @@
           <a class="btn btn-primary" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Download WhisperAct →</a>
         </div>
       </div>
+      <aside class="article-aside" aria-label="WhisperAct">
+        <div class="aside-card">
+          <div class="aside-copy">
+            <img src="/icon-128.png" width="44" height="44" alt="" loading="lazy" decoding="async" />
+            <p class="aside-name">Turn talk into tasks.</p>
+            <p class="aside-text">Speak or type a memo. WhisperAct finds the reminders, events and to-dos in it, and saves reminders to Apple Reminders and events to Apple Calendar once you’ve checked them.</p>
+            <a class="btn btn-primary btn-sm" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Download free<span class="sr-only"> on the App Store</span></a>
+            <p class="aside-fine">For iPhone and iPad with iOS 26 or later.</p>
+          </div>
+          <div class="aside-media" aria-hidden="true"><picture>
+            <source type="image/avif" srcset="/screens/devices/iphone-review-400.avif 400w, /screens/devices/iphone-review-800.avif 800w" sizes="150px" />
+            <img src="/screens/devices/iphone-review-400.webp" srcset="/screens/devices/iphone-review-400.webp 400w, /screens/devices/iphone-review-800.webp 800w" sizes="150px" width="400" height="830" loading="lazy" decoding="async" alt="" />
+          </picture></div>
+        </div>
+      </aside>
     </div>
   </article>
 </main>

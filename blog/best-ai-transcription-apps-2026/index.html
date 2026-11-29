@@ -104,7 +104,7 @@
   }
   </script>
 </head>
-<body>
+<body class="refined page-article">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -155,7 +155,8 @@
   <article>
     <header class="page-header article-header">
       <div class="shell">
-        <div class="prose-column">
+        <div class="article-grid">
+          <div class="article-head">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
@@ -167,21 +168,33 @@
           <p class="dek">We tested nine of the most popular tools — for meetings, podcasts, research, and the increasingly common question almost nobody answers: what happens <em>after</em> the words are on the screen?</p>
           <p class="byline">By the WhisperAct team · 9 min read · WhisperAct details updated October 2026</p>
         </div>
+        </div>
       </div>
     </header>
 
-    <div class="shell article-body">
+    <div class="shell article-body article-grid">
+      <nav class="article-toc" aria-label="On this page">
+        <p class="article-toc-title">On this page</p>
+        <ol>
+          <li><a href="#the-short-version">The short version</a></li>
+          <li><a href="#quick-comparison">Quick comparison</a></li>
+          <li><a href="#the-best-ai-transcription-apps-by-use-case">The best AI transcription apps, by use case</a></li>
+          <li><a href="#the-category-most-roundups-skip-voice-that-becomes-action">The category most roundups skip: voice that becomes action</a></li>
+          <li><a href="#how-to-choose">How to choose</a></li>
+          <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+        </ol>
+      </nav>
       <div class="prose">
         <p class="intro-lede">Transcription stopped being the hard part a while ago. Most modern AI tools land somewhere between 90% and 96% accuracy on clean audio, and the best published word error rates in 2026 have dropped to around 4%. The real question isn't "which app turns audio into text" — almost all of them do that well. It's "which app fits the way <em>you</em> actually work."</p>
 
         <p>So this guide is organized around use case, not a meaningless leaderboard. We'll cover the strongest picks for live meetings, podcast and video production, research, and developer APIs — and then look at a category most roundups skip entirely: apps that don't stop at a transcript, but turn what you said into something you can act on.</p>
 
         <div class="tldr">
-          <h2>The short version</h2>
+          <h2 id="the-short-version">The short version</h2>
           <p><strong>For live meetings:</strong> Otter.ai. <strong>For podcast/video editing:</strong> Descript. <strong>For maximum accuracy on critical audio:</strong> Rev (human-reviewed). <strong>For developers:</strong> AssemblyAI or Voxtral. <strong>For turning your voice into tasks, reminders, and calendar events on iPhone:</strong> WhisperAct. Most tools give you text. A few give you action.</p>
         </div>
 
-        <h2>Quick comparison</h2>
+        <h2 id="quick-comparison">Quick comparison</h2>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table">
           <table>
             <thead>
@@ -203,7 +216,7 @@
         <p class="table-hint">Scroll sideways to see every column.</p>
         <p class="small-note">Pricing and accuracy figures move quickly in this category — always confirm current numbers on each vendor's site before buying.</p>
 
-        <h2>The best AI transcription apps, by use case</h2>
+        <h2 id="the-best-ai-transcription-apps-by-use-case">The best AI transcription apps, by use case</h2>
 
         <h3><span class="rank">1.</span>Otter.ai — best for live meetings</h3>
         <p class="meta-line"><strong>Best for:</strong> Teams who live in Zoom, Meet, and Teams</p>
@@ -228,7 +241,7 @@
         <h3><span class="rank">5.</span>AssemblyAI &amp; Voxtral — best for developers</h3>
         <p>If you're building transcription <em>into</em> your own product rather than buying a finished app, these are API plays. AssemblyAI and Voxtral both sit at the low end of per-minute pricing with strong accuracy and native diarization. Voxtral's real-time model is open-weights, so you can self-host on your own hardware — appealing for privacy-sensitive or cost-sensitive builds.</p>
 
-        <h2>The category most roundups skip: voice that becomes action</h2>
+        <h2 id="the-category-most-roundups-skip-voice-that-becomes-action">The category most roundups skip: voice that becomes action</h2>
         <p>Here's the thing every list above has in common. They all hand you a <em>transcript</em>. A clean, accurate, searchable wall of text. And then they stop.</p>
 
         <p>But think about why you actually talked out loud in the first place. Half the time it wasn't to produce a document — it was to get something out of your head before you forgot it. "Call the dentist Tuesday. Remind me to send the invoice. Lunch with Sam on Friday at noon." A transcript of that is just… a to-do list you now have to re-read and manually copy into other apps. The work isn't done. It's been moved.</p>
@@ -254,7 +267,7 @@
           <p><strong>Honest caveat:</strong> On-device transcription covers English on supported iPhones. Every other language is transcribed in the cloud, and the step that turns your words into tasks sends the memo's text to a cloud AI provider when you're online — so "nothing leaves your phone" applies to English audio, not to everything. We'd rather tell you that than overclaim it.</p>
         </div>
 
-        <h2>How to choose</h2>
+        <h2 id="how-to-choose">How to choose</h2>
         <p>Strip away the marketing and the decision is mostly about one question: <em>what do you need to exist after you stop talking?</em></p>
         <ul>
           <li><strong>A searchable record of a conversation</strong> → a meeting tool like Otter or Fireflies.</li>
@@ -264,7 +277,7 @@
           <li><strong>Tasks, reminders, and events you'll actually do</strong> → WhisperAct.</li>
         </ul>
 
-        <h2>Frequently asked questions</h2>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
         <div class="faq">
           <h3>What is the most accurate AI transcription app in 2026?</h3>
           <p>On clean audio, leading tools reach roughly 90–96% accuracy, and the lowest published word error rates sit near 4%. For absolute accuracy on critical recordings, human-reviewed services like Rev still lead; dedicated AI tools handle everyday meetings, lectures, and interviews very well.</p>
@@ -285,6 +298,21 @@
           <a class="btn btn-primary" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Get WhisperAct →</a>
         </div>
       </div>
+      <aside class="article-aside" aria-label="WhisperAct">
+        <div class="aside-card">
+          <div class="aside-copy">
+            <img src="/icon-128.png" width="44" height="44" alt="" loading="lazy" decoding="async" />
+            <p class="aside-name">Turn talk into tasks.</p>
+            <p class="aside-text">Speak or type a memo. WhisperAct finds the reminders, events and to-dos in it, and saves reminders to Apple Reminders and events to Apple Calendar once you’ve checked them.</p>
+            <a class="btn btn-primary btn-sm" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Download free<span class="sr-only"> on the App Store</span></a>
+            <p class="aside-fine">For iPhone and iPad with iOS 26 or later.</p>
+          </div>
+          <div class="aside-media" aria-hidden="true"><picture>
+            <source type="image/avif" srcset="/screens/devices/iphone-review-400.avif 400w, /screens/devices/iphone-review-800.avif 800w" sizes="150px" />
+            <img src="/screens/devices/iphone-review-400.webp" srcset="/screens/devices/iphone-review-400.webp 400w, /screens/devices/iphone-review-800.webp 800w" sizes="150px" width="400" height="830" loading="lazy" decoding="async" alt="" />
+          </picture></div>
+        </div>
+      </aside>
     </div>
   </article>
 </main>
