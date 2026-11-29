@@ -50,6 +50,9 @@
   --map-ink: #8a6a45;
   --map-fog: rgba(246, 236, 220, 0.92);
   --hero-glow: radial-gradient(58% 62% at 78% 42%, #f8ded2 0%, rgba(248, 222, 210, 0) 72%);
+  /* Homepage: the device shadow and the one coral tile */
+  --device-drop: drop-shadow(0 28px 34px rgba(70, 40, 20, 0.2)) drop-shadow(0 6px 10px rgba(70, 40, 20, 0.14));
+  --tile-coral: #df5630;
   /* Item types — the app's tokens */
   --reminder: #1d9e75; --reminder-fill: #e1f5ee; --reminder-text: #085041; --reminder-line: #9fe1cb;
   --event: #378add; --event-fill: #e6f1fb; --event-text: #0c447c; --event-line: #b5d4f4;
@@ -64,6 +67,8 @@
   --radius-lg: 22px;
   --radius-xl: 30px;
   --font-ui: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Headlines on the homepage: Bricolage Grotesque (OFL, fonts/), the App Store screenshots' display face */
+  --font-display: "Bricolage Grotesque", ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-text: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   /* Older inline styles in the legal pages refer to --text-3. */
   --text-3: var(--ink-3);
@@ -112,6 +117,9 @@
     --map-ink: #a9b4cc;
     --map-fog: rgba(29, 34, 48, 0.92);
     --hero-glow: radial-gradient(58% 62% at 78% 42%, rgba(216, 90, 48, 0.2) 0%, rgba(216, 90, 48, 0) 72%);
+    /* Homepage: the device shadow and the one coral tile */
+    --device-drop: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+    --tile-coral: #c84e2b;
     --reminder: #5dcaa5; --reminder-fill: #04342c; --reminder-text: #9fe1cb; --reminder-line: #085041;
     --event: #85b7eb; --event-fill: #042c53; --event-text: #b5d4f4; --event-line: #0c447c;
     --todo: #ef9f27; --todo-fill: #412402; --todo-text: #fac775; --todo-line: #633806;
@@ -160,6 +168,9 @@
   --map-ink: #a9b4cc;
   --map-fog: rgba(29, 34, 48, 0.92);
   --hero-glow: radial-gradient(58% 62% at 78% 42%, rgba(216, 90, 48, 0.2) 0%, rgba(216, 90, 48, 0) 72%);
+  /* Homepage: the device shadow and the one coral tile */
+  --device-drop: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+  --tile-coral: #c84e2b;
   --reminder: #5dcaa5; --reminder-fill: #04342c; --reminder-text: #9fe1cb; --reminder-line: #085041;
   --event: #85b7eb; --event-fill: #042c53; --event-text: #b5d4f4; --event-line: #0c447c;
   --todo: #ef9f27; --todo-fill: #412402; --todo-text: #fac775; --todo-line: #633806;
@@ -745,102 +756,332 @@ html:not(.js) .theme-switch { display: none; }
 .clip-toggle[data-state="playing"] .clip-icon-play,
 .clip-toggle[data-state="paused"] .clip-icon-pause { display: none; }
 
-/* ── Homepage: hero ───────────────────────────────────────────────────── */
-.hero {
-  position: relative;
-  overflow: hidden;
-  overflow: clip;
-  padding-block: clamp(40px, 6vw, 88px) clamp(48px, 7vw, 96px);
-  background: var(--hero-glow), var(--bg);
+/* ── Homepage: hero, "What it does", "What early users said" ─────────── */
+/* Design rules (owner-approved concept D, 2026-11-29), to keep the page from reading as a template:
+ *   one display face for headlines (--font-display), the system font for text; flat warm paper, no glows or
+ *   gradient fills; hairline borders instead of shadows, except on the devices; radii 10–20 px; colour only for
+ *   meaning (the item types), the coral mark and the one coral tile; no pills for plain facts.
+ *
+ * The hero's example is driven by hero-demo.js through .dh-stage[data-device][data-step] and .dh-dev.is-done:
+ *   data-device  iphone | ipad | duo     which device is shown; the memo and items move to fit it
+ *   data-step    0 reset · 1 the words arrive and the phrases are marked · 2 the items come out
+ *                3 the items fly into the device, the memo steps aside · 4 hold
+ *   .is-done     on a device: its screen shows the result (Plan, Memos, Plan) and it moves to the middle
+ * Without the script (or with Reduce Motion) the stage stays at its markup state: iPhone, step 2.
+ * The device images are cut from the App Store screenshot compositions (screens/devices/). */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
 }
-.hero-grid {
+
+/* The homepage's other headlines take the display face too, so the page reads as one voice. */
+.home .section-head h2, .home .story-copy h3, .home .cta-panel h2, .home .plan h3, .home .privacy-card h3, .home .feature-card h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+.home .section-head h2, .home .cta-panel h2 { font-weight: 750; }
+
+.dx-textlink {
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+}
+.dx-textlink:hover { text-decoration-color: var(--coral); }
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+.dx-hero { padding-block: clamp(32px, 5vw, 72px) clamp(24px, 3vw, 40px); background: var(--bg); overflow: hidden; overflow: clip; }
+.dx-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(36px, 5vw, 72px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 80px);
   align-items: center;
 }
-.hero-title {
-  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.375rem);
+.dx-kicker { color: var(--ink-3); font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 650; }
+.dx-title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 1.7rem + 5vw, 6rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
 }
-.hero-title .em { display: block; }
-.hero-lead {
-  margin-top: 24px;
-  max-width: 34em;
-  color: var(--ink-2);
-  font-size: clamp(1.0625rem, 0.98rem + 0.45vw, 1.3125rem);
-  line-height: 1.55;
+/* The App Store headline's coral marker, drawn behind the last word. */
+.dx-mark {
+  display: inline-block;
+  padding: 0 0.07em;
+  margin: 0 -0.03em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23e1552d' d='M18 22C62 14 140 20 220 13C300 7 360 14 382 10C393 9 398 16 397 27C395 47 398 68 392 84C391 91 385 92 378 91C300 85 230 94 150 90C100 87 52 93 22 91C11 91 5 86 5 77C3 60 3 41 7 31C8 26 12 23 18 22Z'/%3E%3C/svg%3E") 0 66% / 100% 0.76em no-repeat;
 }
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
-}
-@media (max-width: 29.99em) {
-  .hero-actions .btn { flex: 1 1 100%; }
-}
-.hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  margin-top: 30px;
-  padding: 0;
-  list-style: none;
-  color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-.hero-facts li { display: inline-flex; align-items: center; gap: 8px; }
-.hero-facts li::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--dot, var(--coral));
-}
-.hero-facts li:nth-child(2) { --dot: var(--todo); }
-.hero-facts li:nth-child(3) { --dot: var(--event); }
-.hero-facts li:nth-child(4) { --dot: var(--reminder); }
+.dx-lead { margin-top: 22px; max-width: 31em; color: var(--ink-2); font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem); line-height: 1.6; }
+.dx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
+.dx-note { margin-top: 20px; color: var(--ink-3); font-size: 0.9375rem; }
 
-/* Two phones, the Review memo in front of the Home Screen widget. */
-.hero-phones {
-  position: relative;
-  width: min(100%, 500px);
-  aspect-ratio: 500 / 620;
-  margin-inline: auto;
-}
-.hero-phone { position: absolute; }
-.hero-phone--back { left: 0; top: 0; width: 52%; rotate: -6deg; }
-.hero-phone--front { right: 0; top: 3%; width: 58%; }
+/* ── The example ─────────────────────────────────────────────────────── */
+.dh-demo { position: relative; }
+.dh-stage { position: relative; aspect-ratio: 100 / 86; container-type: inline-size; }
 
-@media (max-width: 55.99em) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-copy { max-width: 640px; }
-  .hero-phones { width: min(100%, 420px); }
+.dh-dev { position: absolute; z-index: 1; opacity: 0; transform: translate3d(3%, 4%, 0) scale(0.94); transform-origin: 50% 60%; }
+.dh-dev--iphone { right: 3%; top: 4%; width: 38%; }
+.dh-dev--ipad { right: 0; top: 23%; width: 86%; }
+.dh-dev--duo { right: 0; top: 28%; width: 84%; }
+.dh-stage[data-device="iphone"] .dh-dev--iphone,
+.dh-stage[data-device="ipad"] .dh-dev--ipad,
+.dh-stage[data-device="duo"] .dh-dev--duo { opacity: 1; transform: none; }
+/* the payoff: with the memo out of the way, the finished device moves to the middle */
+.dh-stage .dh-dev--iphone.is-done { transform: translate3d(-73%, 0, 0); }
+.dh-stage .dh-dev--ipad.is-done { transform: translate3d(-8%, -14%, 0); }
+.dh-stage .dh-dev--duo.is-done { transform: translate3d(-9.5%, -18%, 0); }
+.dh-scr { display: block; }
+.dh-scr img { width: 100%; filter: var(--device-drop); }
+.dh-scr--after { position: absolute; inset: 0; opacity: 0; }
+.dh-scr--after img { height: 100%; }
+.dh-dev.is-done .dh-scr--after { opacity: 1; }
+
+.dh-memo {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 64%;
+  padding: clamp(14px, 3cqw, 20px) clamp(16px, 3.4cqw, 24px);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 16px 32px -24px rgba(50, 30, 15, 0.45);
 }
+.dh-stage:not([data-device="iphone"]) .dh-memo { width: 60%; }
+.dh-memo-top { display: flex; align-items: center; gap: 10px; margin-bottom: clamp(8px, 1.8cqw, 12px); }
+.dh-rec { display: inline-flex; align-items: center; gap: 6px; color: var(--coral-ink); font: 700 clamp(10px, 1.85cqw, 12px)/1.3 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.04em; }
+.dh-rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+.dh-wave { display: flex; flex: 1; align-items: center; gap: 3px; height: 20px; }
+.dh-wave i { flex: 1; max-width: 3px; height: var(--h, 40%); border-radius: 2px; background: var(--coral); opacity: 0.7; }
+.dh-wave i:nth-child(3n) { --h: 80%; }
+.dh-wave i:nth-child(3n + 1) { --h: 45%; }
+.dh-wave i:nth-child(4n) { --h: 100%; }
+.dh-wave i:nth-child(5n) { --h: 25%; }
+.dh-lang { color: var(--ink-3); font: 700 clamp(10px, 1.75cqw, 12px)/1.3 var(--font-ui); letter-spacing: 0.04em; }
+.dh-transcript { color: var(--text-body); font-family: var(--font-ui); font-size: clamp(13px, 2.8cqw, 18px); font-weight: 560; line-height: 1.5; }
+.dh-transcript .ph { background: linear-gradient(var(--hl), var(--hl)) 0 92% / 100% 0.46em no-repeat; animation: none; }
+.dh-transcript .ph--reminder { --hl: color-mix(in srgb, var(--reminder) 28%, transparent); --md: 1.1s; }
+.dh-transcript .ph--event { --hl: color-mix(in srgb, var(--event) 28%, transparent); --md: 1.55s; }
+.dh-transcript .ph--todo { --hl: color-mix(in srgb, var(--todo) 30%, transparent); --md: 1.9s; }
+.dh-stage[data-step="0"] .dh-transcript .w { opacity: 0; }
+.dh-stage[data-step="0"] .dh-transcript .ph { background-size: 0% 0.46em; }
+.dh-stage[data-step="3"] .dh-memo,
+.dh-stage[data-step="4"] .dh-memo { opacity: 0; transform: translate3d(0, -6%, 0) scale(0.97); }
+
+.dh-chips { position: absolute; z-index: 4; left: 2%; top: 43%; width: 70%; display: grid; gap: clamp(7px, 1.6cqw, 11px); margin: 0; padding: 0; list-style: none; }
+.dh-stage:not([data-device="iphone"]) .dh-chips { left: 0; top: 49%; width: 62%; }
+.dh-chip {
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 2cqw, 13px);
+  margin-left: calc(var(--c) * 5%);
+  padding: clamp(7px, 1.5cqw, 10px) clamp(12px, 2.4cqw, 16px) clamp(7px, 1.5cqw, 10px) clamp(7px, 1.5cqw, 10px);
+  border-radius: 14px;
+  border: 1px solid var(--line-c);
+  background: var(--fill-c);
+  box-shadow: 0 12px 24px -18px rgba(50, 30, 15, 0.5);
+}
+.dh-chip--reminder { --icon-c: var(--reminder); --fill-c: var(--reminder-fill); --line-c: var(--reminder-line); --text-c: var(--reminder-text); }
+.dh-chip--event { --icon-c: var(--event); --fill-c: var(--event-fill); --line-c: var(--event-line); --text-c: var(--event-text); }
+.dh-chip--todo { --icon-c: var(--todo); --fill-c: var(--todo-fill); --line-c: var(--todo-line); --text-c: var(--todo-text); }
+.dh-chip-icon { display: grid; flex: none; place-items: center; width: clamp(26px, 5.6cqw, 36px); height: clamp(26px, 5.6cqw, 36px); border-radius: 10px; background: var(--icon-c); }
+.dh-chip-icon svg { width: 58%; height: 58%; fill: none; stroke: #fff; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
+.dh-chip-text { display: grid; min-width: 0; line-height: 1.2; }
+.dh-chip-text b { overflow: hidden; color: var(--ink); font: 700 clamp(12.5px, 2.65cqw, 17px)/1.2 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.dh-chip-text span { overflow: hidden; color: var(--text-c); font: 600 clamp(10.5px, 2cqw, 13px)/1.3 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.dh-chip-dest { flex: none; margin-left: auto; color: var(--text-c); font: 650 clamp(9.5px, 1.75cqw, 12px)/1.3 var(--font-ui); white-space: nowrap; opacity: 0.85; }
+.dh-stage[data-step="0"] .dh-chip,
+.dh-stage[data-step="1"] .dh-chip { opacity: 0; transform: translate3d(-4%, -40%, 0) scale(0.95); }
+.dh-stage[data-step="3"] .dh-chip,
+.dh-stage[data-step="4"] .dh-chip { opacity: 0; transform: translate3d(var(--ax, 42%), var(--ay, 10%), 0) scale(0.5); }
+.dh-stage[data-device="iphone"] .dh-chip { --ax: 52%; --ay: 30%; }
+.dh-stage:not([data-device="iphone"]) .dh-chip { --ax: 48%; --ay: 20%; }
+
+/* Controls: the three devices as labels over a thin progress line, and Pause. */
+.dh-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: clamp(16px, 2.4vw, 28px); }
+.dh-controls[hidden] { display: none; }
+.dh-tabs { display: flex; gap: 18px; }
+.dh-tabs button {
+  display: grid;
+  gap: 7px;
+  min-width: 64px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 650 0.875rem/1 var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.dh-tabs button:hover, .dh-tabs button[aria-pressed="true"] { color: var(--ink); }
+.dh-tab-track { position: relative; display: block; height: 2px; border-radius: 1px; background: var(--line-strong); overflow: hidden; }
+.dh-tab-fill { position: absolute; inset: 0; background: var(--coral); transform: scaleX(0); transform-origin: 0 50%; }
+.dh-tabs button[aria-pressed="true"] .dh-tab-fill { transform: scaleX(var(--prog, 1)); }
+.dh-pause { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.dh-pause:hover { color: var(--ink); border-color: var(--control-border); }
+.dh-pause svg { width: 12px; height: 12px; fill: currentColor; }
+.dh-pause[data-state="playing"] .dh-i-play,
+.dh-pause[data-state="paused"] .dh-i-pause { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero-copy > :nth-child(2) { animation-delay: 0.06s; }
-  .hero-copy > :nth-child(3) { animation-delay: 0.12s; }
-  .hero-copy > :nth-child(4) { animation-delay: 0.18s; }
-  .hero-copy > :nth-child(5) { animation-delay: 0.24s; }
-  .hero-phone { animation: rise-device 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero-phone--front { animation-delay: 0.12s; }
-
-  /* Scroll-linked: motion.js sets --p from 0 to 1 as the hero scrolls away. */
-  .motion-ready .hero-copy { transform: translate3d(0, calc(var(--p, 0) * 56px), 0); opacity: calc(1 - var(--p, 0) * 0.55); }
-  .motion-ready .hero-phone--front { transform: translate3d(0, calc(var(--p, 0) * -12%), 0) rotate(calc(var(--p, 0) * 3deg)); }
-  .motion-ready .hero-phone--back { transform: translate3d(calc(var(--p, 0) * -12%), calc(var(--p, 0) * 6%), 0) rotate(calc(var(--p, 0) * -6deg)); }
+  .dx-copy > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .dx-copy > :nth-child(2) { animation-delay: 0.05s; }
+  .dx-copy > :nth-child(3) { animation-delay: 0.1s; }
+  .dx-copy > :nth-child(4) { animation-delay: 0.15s; }
+  .dx-copy > :nth-child(5) { animation-delay: 0.2s; }
+  .dh-dev { transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .dh-stage[data-device="iphone"] .dh-dev--iphone,
+  .dh-stage[data-device="ipad"] .dh-dev--ipad,
+  .dh-stage[data-device="duo"] .dh-dev--duo { transition-delay: 0.15s; }
+  .dh-stage .dh-dev.is-done { transition: opacity 0.7s ease, transform 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.45s; }
+  .dh-chips { transition: left 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .dh-memo { transition: left 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .dh-stage[data-step="3"] .dh-memo { transition-delay: 0s, 0s, 0s, 0.5s, 0.5s; }
+  .dh-scr--after { transition: opacity 0.6s ease 0.5s; }
+  .dh-stage:not([data-step="0"]) .dh-transcript .w { transition: opacity 0.28s ease calc(0.15s + var(--d) * 85ms); }
+  .dh-stage:not([data-step="0"]) .dh-transcript .ph { transition: background-size 0.45s ease var(--md); }
+  .dh-stage[data-step="2"] .dh-chip { transition: opacity 0.5s ease calc(var(--c) * 0.2s), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--c) * 0.2s); }
+  .dh-stage[data-step="3"] .dh-chip { transition: opacity 0.45s ease calc(0.15s + var(--c) * 0.12s), transform 0.6s cubic-bezier(0.5, 0, 0.7, 0.4) calc(var(--c) * 0.12s); }
+  .dh-stage[data-step="1"] .dh-wave i { animation: dh-wave 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--k, 0) * -0.12s); }
+  .dh-wave i:nth-child(2n) { --k: 2; }
+  .dh-wave i:nth-child(3n) { --k: 4; }
+  .dh-stage[data-step="1"] .dh-rec-dot { animation: dh-blink 1s steps(2) infinite; }
 }
-/* Entrances use the separate translate property, so they compose with scroll-linked transforms,
+@keyframes dh-wave { to { transform: scaleY(0.35); } }
+@keyframes dh-blink { 50% { opacity: 0.2; } }
+
+@media (max-width: 59.99em) {
+  .dx-hero-grid { grid-template-columns: 1fr; }
+  .dh-demo { width: min(100%, 580px); margin-inline: auto; }
+}
+@media (max-width: 29.99em) {
+  .dx-actions .btn { flex: 1 1 100%; }
+  .dx-actions { justify-content: center; }
+  .dh-stage { aspect-ratio: 100 / 120; }
+  .dh-memo, .dh-stage:not([data-device="iphone"]) .dh-memo { width: 100%; }
+  .dh-dev--iphone { right: 0; top: 30%; width: 40%; }
+  .dh-dev--ipad { right: 0; top: 36%; width: 100%; }
+  .dh-dev--duo { right: 0; top: 40%; width: 100%; }
+  .dh-stage .dh-dev--iphone.is-done { transform: translate3d(-75%, -21%, 0); }
+  .dh-stage .dh-dev--ipad.is-done { transform: translate3d(0, -28%, 0); }
+  .dh-stage .dh-dev--duo.is-done { transform: translate3d(0, -33%, 0); }
+  .dh-chips { left: 0; top: 42%; width: 74%; }
+  .dh-stage:not([data-device="iphone"]) .dh-chips { left: 0; top: 44%; width: 78%; }
+  .dh-chip { margin-left: calc(var(--c) * 3%); }
+  .dh-chip-dest { display: none; }
+  .dh-tabs { gap: 14px; }
+  .dh-tabs button { min-width: 56px; }
+}
+
+/* ── What it does ────────────────────────────────────────────────────── */
+.dx-does { padding-top: clamp(48px, 6vw, 88px); }
+.dx-h2 {
+  margin-bottom: clamp(28px, 4vw, 44px);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.dx-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(260px, auto);
+  gap: 16px;
+}
+.dx-tile {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.dx-tile h3 { max-width: 14ch; font-family: var(--font-display); font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem); font-weight: 750; line-height: 1.05; letter-spacing: -0.03em; }
+.dx-tile > p { max-width: 22em; margin-top: 10px; color: var(--ink-2); line-height: 1.5; }
+.dx-media { position: absolute; overflow: hidden; }
+.dx-media img { width: 100%; filter: var(--device-drop); }
+
+.dx-tile--talk { grid-column: 1 / span 7; grid-row: span 2; min-height: 540px; }
+.dx-tile--inverse { border-color: transparent; background: var(--ink); }
+.dx-tile--inverse h3 { color: var(--bg); }
+.dx-tile--inverse > p { max-width: 17em; color: color-mix(in srgb, var(--bg) 72%, transparent); }
+.dx-tile--talk .dx-media { right: 8%; bottom: -14%; width: 42%; overflow: visible; }
+
+/* The one colour tile: the brand coral (the App Store ribbon), solid, white type. */
+.dx-tile--langs { grid-column: 8 / span 5; border-color: transparent; background: var(--tile-coral); }
+.dx-tile--langs h3 { color: #fff; }
+.dx-tile .dx-big { max-width: none; margin: 0 0 4px; color: #fff; font-family: var(--font-display); font-size: clamp(4.5rem, 3.2rem + 3.6vw, 6.5rem); font-weight: 800; line-height: 0.85; letter-spacing: -0.05em; }
+.dx-tile .dx-langs { max-width: none; margin-top: 14px; color: rgba(255, 255, 255, 0.9); font-size: 0.9375rem; line-height: 1.65; }
+
+.dx-tile--routes { grid-column: 8 / span 5; display: grid; align-content: space-between; gap: 20px; }
+.dx-routes { display: grid; margin: 0; }
+.dx-routes > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.dx-routes dt { display: inline-flex; align-items: center; gap: 9px; color: var(--ink-2); font-family: var(--font-ui); font-weight: 600; }
+.dx-routes dd { margin: 0; color: var(--ink); font-family: var(--font-ui); font-weight: 700; }
+.dx-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.dx-dot--reminder { --c: var(--reminder); }
+.dx-dot--event { --c: var(--event); }
+.dx-dot--todo { --c: var(--todo); }
+
+.dx-tile--review { grid-column: 1 / span 5; }
+.dx-tile--review > p, .dx-tile--day > p, .dx-tile--looks > p { max-width: 15em; }
+.dx-tile--review .dx-media { right: 7%; bottom: 0; width: 41%; height: 70%; }
+.dx-tile--day { grid-column: 6 / span 7; }
+.dx-tile--day .dx-media { right: -5%; bottom: 0; width: 58%; height: 68%; }
+.dx-tile--looks { grid-column: 1 / span 7; }
+.dx-tile--looks .dx-media { right: 6%; bottom: 0; width: 38%; height: 74%; }
+.dx-pro { display: inline-block; margin-left: 4px; color: var(--coral-ink); font-family: var(--font-ui); font-size: 0.75rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
+.dx-tile--price { grid-column: 8 / span 5; display: grid; align-content: start; }
+.dx-tile .dx-fine { margin-top: 6px; color: var(--ink-3); font-size: 0.8125rem; }
+.dx-tile--price .dx-textlink { justify-self: start; margin-top: 20px; }
+
+@media (max-width: 61.99em) {
+  .dx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dx-tile--talk, .dx-tile--day, .dx-tile--looks { grid-column: span 2; }
+  .dx-tile--langs, .dx-tile--routes, .dx-tile--review, .dx-tile--price { grid-column: span 1; }
+  .dx-tile--talk { grid-row: auto; min-height: 500px; }
+}
+@media (max-width: 39.99em) {
+  .dx-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .dx-tile { grid-column: 1 / -1 !important; }
+  .dx-tile--talk { min-height: 500px; }
+  .dx-tile--talk .dx-media { width: 54%; right: 50%; translate: 50% 0; bottom: -22%; }
+  .dx-tile--review, .dx-tile--day, .dx-tile--looks { min-height: 360px; }
+  .dx-tile--review .dx-media, .dx-tile--looks .dx-media { width: 52%; height: 56%; }
+  .dx-tile--day .dx-media { width: 88%; height: 50%; right: -6%; }
+}
+
+/* ── What early users said ───────────────────────────────────────────── */
+.dx-voices-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(28px, 4vw, 44px); }
+.dx-voices-head .dx-h2 { margin-bottom: 0; }
+.dx-quotes { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.dx-quote { margin: 0; }
+.dx-quote blockquote { margin: 0; }
+.dx-quote p { color: var(--ink); font-size: 1.0625rem; line-height: 1.55; }
+.dx-quote figcaption { display: grid; gap: 2px; margin-top: 12px; color: var(--ink-3); font-family: var(--font-ui); font-size: 0.875rem; font-weight: 650; }
+.dx-quote--lead p { font-family: var(--font-display); font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 650; line-height: 1.18; letter-spacing: -0.02em; }
+.dx-quote--lead figcaption { margin-top: 22px; font-size: 0.9375rem; }
+.dx-quote-list { display: grid; }
+.dx-quote-list .dx-quote { padding-block: 20px; border-top: 1px solid var(--line-strong); }
+.dx-quote-list .dx-quote:first-child { padding-top: 0; border-top: 0; }
+.dx-shipped { color: var(--reminder-text); font-weight: 650; }
+@media (max-width: 47.99em) {
+  .dx-quotes { grid-template-columns: 1fr; }
+  .dx-quote-list .dx-quote:first-child { padding-top: 20px; border-top: 1px solid var(--line-strong); }
+}
+
+/* Entrances use the separate translate property, so they compose with transforms,
    and they never start hidden (no blank first frame, no delayed LCP). */
 @keyframes rise { from { translate: 0 14px; } }
-@keyframes rise-device { from { translate: 0 44px; } }
 
 /* ── Homepage: how it works (pinned story on large screens) ───────────── */
 .step-label {
@@ -1937,7 +2178,7 @@ html:not(.js) .theme-switch { display: none; }
 
 /* ── Print ────────────────────────────────────────────────────────────── */
 @media print {
-  .site-header, .site-footer, .skip-link, .hero-actions, .spotlight .btn { display: none !important; }
+  .site-header, .site-footer, .skip-link, .dx-actions, .dh-controls, .spotlight .btn { display: none !important; }
   body { background: #fff; color: #000; }
   .reveal-ready [data-reveal]:not(.is-revealed),
   .reveal-ready [data-reveal="stagger"]:not(.is-revealed) > * { opacity: 1; transform: none; }

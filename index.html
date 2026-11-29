@@ -36,10 +36,11 @@
       } catch (e) {}
     })(document);
   </script>
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/site.css" />
   <script src="/menu.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="/motion.js" defer></script>
-  <link rel="preload" href="/screens/iphone-frame.svg" as="image" type="image/svg+xml" />
+  <script src="/hero-demo.js" defer></script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -100,7 +101,7 @@
           "Turn a spoken or typed memo into reminders, calendar events and to-dos",
           "Review items before they are saved",
           "Save reminders to Apple Reminders and events to Apple Calendar",
-          "Record in 15 languages",
+          "Record in 16 languages",
           "Plan view with Today, Upcoming and Inbox",
           "Daily Review and Daily Digest"
         ],
@@ -123,7 +124,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -172,42 +173,187 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title" data-scroll="exit">
-    <div class="shell hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Voice task planner for iPhone &amp; iPad</p>
-        <h1 class="hero-title" id="hero-title">Turn voice notes into <span class="em">reminders, events and to&#8209;dos.</span></h1>
-        <p class="hero-lead">Say or type what’s on your mind. WhisperAct sorts it into the right kind of item, asks when a date is vague, and saves reminders to Apple Reminders and events to Apple Calendar once you’ve reviewed them.</p>
-        <div class="hero-actions">
+  <!-- HERO: one memo becomes three items, played on iPhone, iPad and iPhone Duo in turn (hero-demo.js) -->
+  <section class="dx-hero" aria-labelledby="hero-title">
+    <div class="shell dx-hero-grid">
+      <div class="dx-copy">
+        <p class="dx-kicker">Voice task planner for iPhone &amp; iPad</p>
+        <h1 class="dx-title" id="hero-title">Turn talk into <span class="dx-mark">tasks.</span></h1>
+        <p class="dx-lead">Say it the way you’d tell a friend. WhisperAct sorts it into reminders, events and to&#8209;dos, asks when a date is vague, and saves reminders to Apple Reminders and events to Apple Calendar once you’ve checked them.</p>
+        <div class="dx-actions">
           <a class="btn btn-primary btn-lg" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Download on the App Store</a>
-          <a class="btn btn-secondary btn-lg" href="#how">See how it works</a>
+          <a class="dx-textlink" href="#how">How it works</a>
         </div>
-        <ul class="hero-facts" aria-label="At a glance">
-          <li>Free to start</li>
-          <li>Talk or type</li>
-          <li>15 recording languages</li>
-          <li>No account needed</li>
-        </ul>
+        <p class="dx-note">Free to start. No account needed. Records in 16 languages.</p>
       </div>
-      <div class="hero-media">
-        <div class="hero-phones">
-          <div class="iphone hero-phone hero-phone--back">
-            <div class="iphone-screen">
-              <picture>
-                <source type="image/avif" srcset="/screens/home-widget-400.avif 400w, /screens/home-widget-800.avif 800w" sizes="(min-width: 56em) 250px, 42vw" />
-                <img src="/screens/home-widget-400.webp" srcset="/screens/home-widget-400.webp 400w, /screens/home-widget-800.webp 800w" sizes="(min-width: 56em) 250px, 42vw" width="400" height="869" decoding="async" alt="The WhisperAct Today widget on an iPhone Home Screen, listing upcoming items with a microphone button." />
-              </picture>
-            </div>
+
+      <div class="dh-demo">
+        <div class="dh-stage" data-device="iphone" data-step="2" role="img" aria-label="Example: the memo “Remind me to call Mark tomorrow at 9am. Dentist appointment Thursday at 3pm. Also, buy printer paper.” becomes a reminder, Call Mark, tomorrow at 9:00 AM, for Apple Reminders; an event, Dentist appointment, Thursday at 3:00 PM, for Apple Calendar; and a todo, Buy printer paper, kept in WhisperAct. The example plays on iPhone, iPad and iPhone Duo: the Review memo screen, then Plan, Memos and Plan.">
+          <div class="dh-dev dh-dev--iphone" aria-hidden="true">
+            <picture class="dh-scr">
+              <source type="image/avif" srcset="/screens/devices/iphone-review-400.avif 400w, /screens/devices/iphone-review-800.avif 800w" sizes="(min-width: 960px) 230px, 40vw" />
+              <img src="/screens/devices/iphone-review-400.webp" srcset="/screens/devices/iphone-review-400.webp 400w, /screens/devices/iphone-review-800.webp 800w" sizes="(min-width: 960px) 230px, 40vw" width="400" height="830" fetchpriority="high" decoding="async" alt="" />
+            </picture>
+            <picture class="dh-scr dh-scr--after">
+              <source type="image/avif" srcset="/screens/devices/iphone-plan-400.avif 400w, /screens/devices/iphone-plan-800.avif 800w" sizes="(min-width: 960px) 230px, 40vw" />
+              <img src="/screens/devices/iphone-plan-400.webp" srcset="/screens/devices/iphone-plan-400.webp 400w, /screens/devices/iphone-plan-800.webp 800w" sizes="(min-width: 960px) 230px, 40vw" width="400" height="830" decoding="async" alt="" />
+            </picture>
           </div>
-          <div class="iphone hero-phone hero-phone--front">
-            <div class="iphone-screen">
-              <picture>
-                <source type="image/avif" srcset="/screens/review-hero-400.avif 400w, /screens/review-hero-800.avif 800w" sizes="(min-width: 56em) 290px, 48vw" />
-                <img src="/screens/review-hero-400.webp" srcset="/screens/review-hero-400.webp 400w, /screens/review-hero-800.webp 800w" sizes="(min-width: 56em) 290px, 48vw" width="400" height="869" fetchpriority="high" alt="The Review memo screen: one memo split into an Apple Reminder, an Apple Calendar event and two WhisperAct to-dos, with the destination set to Apple apps." />
-              </picture>
-            </div>
+          <div class="dh-dev dh-dev--ipad" aria-hidden="true">
+            <picture class="dh-scr">
+              <source type="image/avif" srcset="/screens/devices/ipad-review-800.avif 800w, /screens/devices/ipad-review-1400.avif 1400w" sizes="(min-width: 960px) 520px, 92vw" />
+              <img src="/screens/devices/ipad-review-800.webp" srcset="/screens/devices/ipad-review-800.webp 800w, /screens/devices/ipad-review-1400.webp 1400w" sizes="(min-width: 960px) 520px, 92vw" width="800" height="606" decoding="async" alt="" />
+            </picture>
+            <picture class="dh-scr dh-scr--after">
+              <source type="image/avif" srcset="/screens/devices/ipad-memos-800.avif 800w, /screens/devices/ipad-memos-1400.avif 1400w" sizes="(min-width: 960px) 520px, 92vw" />
+              <img src="/screens/devices/ipad-memos-800.webp" srcset="/screens/devices/ipad-memos-800.webp 800w, /screens/devices/ipad-memos-1400.webp 1400w" sizes="(min-width: 960px) 520px, 92vw" width="800" height="606" decoding="async" alt="" />
+            </picture>
           </div>
+          <div class="dh-dev dh-dev--duo" aria-hidden="true">
+            <picture class="dh-scr">
+              <source type="image/avif" srcset="/screens/devices/duo-review-800.avif 800w, /screens/devices/duo-review-1400.avif 1400w" sizes="(min-width: 960px) 510px, 92vw" />
+              <img src="/screens/devices/duo-review-800.webp" srcset="/screens/devices/duo-review-800.webp 800w, /screens/devices/duo-review-1400.webp 1400w" sizes="(min-width: 960px) 510px, 92vw" width="800" height="571" decoding="async" alt="" />
+            </picture>
+            <picture class="dh-scr dh-scr--after">
+              <source type="image/avif" srcset="/screens/devices/duo-plan-800.avif 800w, /screens/devices/duo-plan-1400.avif 1400w" sizes="(min-width: 960px) 510px, 92vw" />
+              <img src="/screens/devices/duo-plan-800.webp" srcset="/screens/devices/duo-plan-800.webp 800w, /screens/devices/duo-plan-1400.webp 1400w" sizes="(min-width: 960px) 510px, 92vw" width="800" height="571" decoding="async" alt="" />
+            </picture>
+          </div>
+
+          <div class="dh-memo" aria-hidden="true">
+            <div class="dh-memo-top">
+              <span class="dh-rec"><span class="dh-rec-dot"></span>REC 0:09</span>
+              <span class="dh-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="dh-lang">EN</span>
+            </div>
+            <p class="dh-transcript"><span class="w" style="--d:0">Remind</span> <span class="w" style="--d:1">me</span> <span class="w" style="--d:2">to</span> <span class="ph ph--reminder"><span class="w" style="--d:3">call</span> <span class="w" style="--d:4">Mark</span> <span class="w" style="--d:5">tomorrow</span> <span class="w" style="--d:6">at</span> <span class="w" style="--d:7">9am.</span></span> <span class="ph ph--event"><span class="w" style="--d:8">Dentist</span> <span class="w" style="--d:9">appointment</span> <span class="w" style="--d:10">Thursday</span> <span class="w" style="--d:11">at</span> <span class="w" style="--d:12">3pm.</span></span> <span class="w" style="--d:13">Also,</span> <span class="ph ph--todo"><span class="w" style="--d:14">buy</span> <span class="w" style="--d:15">printer</span> <span class="w" style="--d:16">paper.</span></span></p>
+          </div>
+
+          <ul class="dh-chips" aria-hidden="true">
+            <li class="dh-chip dh-chip--reminder" style="--c:0">
+              <span class="dh-chip-icon"><svg viewBox="0 0 48 48"><path d="M24 6c-7 0-12 5.4-12 12v7l-4 6h32l-4-6v-7c0-6.6-5-12-12-12z"/><path d="M19 38a5 5 0 0 0 10 0"/></svg></span>
+              <span class="dh-chip-text"><b>Call Mark</b><span>Reminder · Tomorrow, 9:00 AM</span></span>
+              <span class="dh-chip-dest">Apple Reminders</span>
+            </li>
+            <li class="dh-chip dh-chip--event" style="--c:1">
+              <span class="dh-chip-icon"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="6"/><path d="M7 20h34M16 5v9M32 5v9"/></svg></span>
+              <span class="dh-chip-text"><b>Dentist appointment</b><span>Event · Thu, 3:00 PM</span></span>
+              <span class="dh-chip-dest">Apple Calendar</span>
+            </li>
+            <li class="dh-chip dh-chip--todo" style="--c:2">
+              <span class="dh-chip-icon"><svg viewBox="0 0 48 48"><path d="M8 14l4 4 7-8"/><path d="M26 14h14"/><path d="M8 32l4 4 7-8"/><path d="M26 32h14"/></svg></span>
+              <span class="dh-chip-text"><b>Buy printer paper</b><span>Todo · Anytime</span></span>
+              <span class="dh-chip-dest">WhisperAct</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Shown by hero-demo.js: the device the example plays on, its progress, and Pause. -->
+        <div class="dh-controls" hidden>
+          <div class="dh-tabs" role="group" aria-label="Play the example on">
+            <button type="button" data-device="iphone" aria-pressed="true"><span class="dh-tab-label">iPhone</span><span class="dh-tab-track" aria-hidden="true"><span class="dh-tab-fill"></span></span></button>
+            <button type="button" data-device="ipad" aria-pressed="false"><span class="dh-tab-label">iPad</span><span class="dh-tab-track" aria-hidden="true"><span class="dh-tab-fill"></span></span></button>
+            <button type="button" data-device="duo" aria-pressed="false"><span class="dh-tab-label">iPhone Duo</span><span class="dh-tab-track" aria-hidden="true"><span class="dh-tab-fill"></span></span></button>
+          </div>
+          <button type="button" class="dh-pause" aria-label="Pause the example"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="dh-i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/><path class="dh-i-play" d="M5 2.75 13 8l-8 5.25z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IT DOES: the main points, flat tiles, each with a crop of the real screen where there is one -->
+  <section class="section dx-does" aria-labelledby="does-title">
+    <div class="shell">
+      <h2 class="dx-h2" id="does-title">What it does</h2>
+      <div class="dx-grid">
+        <article class="dx-tile dx-tile--inverse dx-tile--talk">
+          <h3>Talk or type.</h3>
+          <p>Speak the way you think, up to 2 minutes free or 20 minutes with Pro. Or type the same memo.</p>
+          <div class="dx-media">
+            <picture>
+              <source type="image/avif" srcset="/screens/devices/iphone-speak-400.avif 400w, /screens/devices/iphone-speak-800.avif 800w" sizes="(min-width: 900px) 280px, 50vw" />
+              <img src="/screens/devices/iphone-speak-400.webp" srcset="/screens/devices/iphone-speak-400.webp 400w, /screens/devices/iphone-speak-800.webp 800w" sizes="(min-width: 900px) 280px, 50vw" width="400" height="830" loading="lazy" decoding="async" alt="Recording a memo on iPhone. The transcript reads “Remind me to call Mark tomorrow at 9am. Dentist appointment Thursday at 3pm. Also, buy printer paper.”" />
+            </picture>
+          </div>
+        </article>
+        <article class="dx-tile dx-tile--langs">
+          <p class="dx-big" aria-hidden="true">16</p>
+          <h3>recording languages</h3>
+          <p class="dx-langs">English, Español, Français, Português, Deutsch, Italiano, Polski, Türkçe, Русский, Ελληνικά, <bdi lang="ar">العربية</bdi>, <bdi lang="ur">اردو</bdi>, Bahasa Indonesia, 한국어, 日本語 and <span lang="zh-Hans">简体中文</span>.</p>
+        </article>
+        <article class="dx-tile dx-tile--routes">
+          <h3>Saved where you already look.</h3>
+          <dl class="dx-routes">
+            <div><dt><span class="dx-dot dx-dot--reminder"></span>Reminders</dt><dd>Apple Reminders</dd></div>
+            <div><dt><span class="dx-dot dx-dot--event"></span>Events</dt><dd>Apple Calendar</dd></div>
+            <div><dt><span class="dx-dot dx-dot--todo"></span>To&#8209;dos</dt><dd>WhisperAct</dd></div>
+          </dl>
+        </article>
+        <article class="dx-tile dx-tile--review">
+          <h3>Check it, then save.</h3>
+          <p>Change an item’s type, fix a date, or leave it out before anything is saved.</p>
+          <div class="dx-media">
+            <picture>
+              <source type="image/avif" srcset="/screens/devices/iphone-review-400.avif 400w, /screens/devices/iphone-review-800.avif 800w" sizes="(min-width: 900px) 220px, 44vw" />
+              <img src="/screens/devices/iphone-review-400.webp" srcset="/screens/devices/iphone-review-400.webp 400w, /screens/devices/iphone-review-800.webp 800w" sizes="(min-width: 900px) 220px, 44vw" width="400" height="830" loading="lazy" decoding="async" alt="The top of the Review memo screen on iPhone: 3 of 3 included, the destination, and Call Mark as a reminder for Apple Reminders." />
+            </picture>
+          </div>
+        </article>
+        <article class="dx-tile dx-tile--day">
+          <h3>A calmer daily reset.</h3>
+          <p>Daily Review shows what needs attention. Free for everyone.</p>
+          <div class="dx-media">
+            <picture>
+              <source type="image/avif" srcset="/screens/devices/ipad-day-800.avif 800w, /screens/devices/ipad-day-1400.avif 1400w" sizes="(min-width: 900px) 460px, 80vw" />
+              <img src="/screens/devices/ipad-day-800.webp" srcset="/screens/devices/ipad-day-800.webp 800w, /screens/devices/ipad-day-1400.webp 1400w" sizes="(min-width: 900px) 460px, 80vw" width="800" height="606" loading="lazy" decoding="async" alt="The Day tab on iPad: Daily Review with 3 to review, and the Your day timeline." />
+            </picture>
+          </div>
+        </article>
+        <article class="dx-tile dx-tile--looks">
+          <h3>Make it yours.</h3>
+          <p>Premium Looks restyle the colours, type and thinking animation, as a complete set. <span class="dx-pro">Pro</span></p>
+          <div class="dx-media">
+            <picture>
+              <source type="image/avif" srcset="/screens/devices/iphone-looks-700.avif 700w, /screens/devices/iphone-looks-1281.avif 1281w" sizes="(min-width: 900px) 320px, 60vw" />
+              <img src="/screens/devices/iphone-looks-700.webp" srcset="/screens/devices/iphone-looks-700.webp 700w, /screens/devices/iphone-looks-1281.webp 1281w" sizes="(min-width: 900px) 320px, 60vw" width="700" height="1002" loading="lazy" decoding="async" alt="Two iPhones: the Signal look in dark, and Settings, Appearance, listing the Original and Royal Blue looks and the new Pro looks." />
+            </picture>
+          </div>
+        </article>
+        <article class="dx-tile dx-tile--price">
+          <h3>Free to start.</h3>
+          <p>Pro is $2.99 a month, $24.99 a year, or $99.99 once.</p>
+          <p class="dx-fine">US App Store prices; yours may differ.</p>
+          <a class="dx-textlink" href="#pricing">Compare Free and Pro</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARLY USERS: the Product Hunt comments, one large and three small -->
+  <section class="section section--alt dx-voices" aria-labelledby="voices-title">
+    <div class="shell">
+      <div class="dx-voices-head">
+        <h2 class="dx-h2" id="voices-title">What early users said</h2>
+        <a class="dx-textlink" href="https://www.producthunt.com/products/whisperact?launch=whisperact" target="_blank" rel="noopener">Read the Product Hunt launch</a>
+      </div>
+      <div class="dx-quotes">
+        <figure class="dx-quote dx-quote--lead">
+          <blockquote cite="https://www.producthunt.com/products/whisperact?launch=whisperact"><p>“Spoke a messy brain dump on a walk and it pulled out actual tasks with dates, not just a transcript. The Apple Calendar sync sealed it for me.”</p></blockquote>
+          <figcaption>Kevser Tekuğur, on Product Hunt</figcaption>
+        </figure>
+        <div class="dx-quote-list">
+          <figure class="dx-quote">
+            <blockquote cite="https://www.producthunt.com/products/whisperact?launch=whisperact"><p>“The automatic task extraction from natural speech feels genuinely thoughtful, not just a gimmick bolted on. Love that it actually pushes to Apple Reminders and Calendar instead of trapping everything in yet another app.”</p></blockquote>
+            <figcaption>Azad</figcaption>
+          </figure>
+          <figure class="dx-quote">
+            <blockquote cite="https://www.producthunt.com/products/whisperact?launch=whisperact"><p>“Would love a widget on the home screen so I can tap once and start recording hands free, especially when I’m already mid thought and don’t want to fumble opening the app first.”</p></blockquote>
+            <figcaption>Melek Tavan <span class="dx-shipped">Since shipped: the Today widget, with one-tap recording</span></figcaption>
+          </figure>
+          <figure class="dx-quote">
+            <blockquote cite="https://www.producthunt.com/products/whisperact?launch=whisperact"><p>“Loving the voice to todos flow, it actually saves me from typing. One thing that would take it further for me is letting me set a location based reminder so when I arrive somewhere the task pops up automatically, kind of like geo fenced todos.”</p></blockquote>
+            <figcaption>Fahri Reyhanlı <span class="dx-shipped">Since shipped: location reminders, with Pro</span></figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -299,7 +445,7 @@
               <ul class="checklist">
                 <li>Record up to 2 minutes free, or up to 20 minutes with Pro.</li>
                 <li>Start a memo from the Home Screen widget, Control Center, Siri or the Action Button.</li>
-                <li>Record in 15 languages. English recordings show a live transcript as you talk.</li>
+                <li>Record in 16 languages. English recordings show a live transcript as you talk.</li>
               </ul>
             </div>
           </li>
@@ -438,8 +584,8 @@
       <ul class="feature-grid" data-reveal="stagger">
         <li class="feature-card">
           <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-          <h3>15 recording languages</h3>
-          <p>English, Español, Français, Português, Deutsch, Italiano, Polski, Türkçe, Русский, Ελληνικά, <bdi lang="ar">العربية</bdi>, <bdi lang="ur">اردو</bdi>, Bahasa Indonesia, 한국어 and 日本語. Items come back in the language you spoke.</p>
+          <h3>16 recording languages</h3>
+          <p>English, Español, Français, Português, Deutsch, Italiano, Polski, Türkçe, Русский, Ελληνικά, <bdi lang="ar">العربية</bdi>, <bdi lang="ur">اردو</bdi>, Bahasa Indonesia, 한국어, 日本語 and <span lang="zh-Hans">简体中文</span>. Items come back in the language you spoke.</p>
           <p class="fine">Recording in a language other than English needs an internet connection. The app itself is in English and Spanish.</p>
         </li>
         <li class="feature-card">
@@ -473,52 +619,6 @@
     </div>
   </section>
 
-  <!-- REVIEWS -->
-  <section class="section section--alt" id="reviews" aria-labelledby="reviews-title">
-    <div class="shell">
-      <div class="section-head section-head--split">
-        <div>
-          <p class="eyebrow">Product Hunt launch feedback</p>
-          <h2 id="reviews-title">What early users said</h2>
-          <p>Comments from people trying WhisperAct in the moments where typing gets in the way.</p>
-        </div>
-        <a class="btn btn-secondary btn-sm" href="https://www.producthunt.com/products/whisperact?launch=whisperact" target="_blank" rel="noopener">Read the launch on Product Hunt</a>
-      </div>
-
-      <div class="quotes" data-reveal="stagger">
-        <figure class="quote quote--featured">
-          <blockquote cite="https://www.producthunt.com/products/whisperact?launch=whisperact">
-            <p>"Spoke a messy brain dump on a walk and it pulled out actual tasks with dates, not just a transcript. The Apple Calendar sync sealed it for me."</p>
-          </blockquote>
-          <figcaption><span>Kevser Tekuğur</span><span class="quote-source">Product Hunt</span></figcaption>
-        </figure>
-
-        <figure class="quote">
-          <blockquote cite="https://www.producthunt.com/products/whisperact?launch=whisperact">
-            <p>"The automatic task extraction from natural speech feels genuinely thoughtful, not just a gimmick bolted on. Love that it actually pushes to Apple Reminders and Calendar instead of trapping everything in yet another app."</p>
-          </blockquote>
-          <figcaption><span>Azad</span><span class="quote-source">Product Hunt</span></figcaption>
-        </figure>
-
-        <figure class="quote">
-          <blockquote cite="https://www.producthunt.com/products/whisperact?launch=whisperact">
-            <p>"Would love a widget on the home screen so I can tap once and start recording hands free, especially when I'm already mid thought and don't want to fumble opening the app first."</p>
-          </blockquote>
-          <span class="quote-shipped"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Shipped: Today widget with one-tap recording</span>
-          <figcaption><span>Melek Tavan</span><span class="quote-source">Product Hunt</span></figcaption>
-        </figure>
-
-        <figure class="quote">
-          <blockquote cite="https://www.producthunt.com/products/whisperact?launch=whisperact">
-            <p>"Loving the voice to todos flow, it actually saves me from typing. One thing that would take it further for me is letting me set a location based reminder so when I arrive somewhere the task pops up automatically, kind of like geo fenced todos."</p>
-          </blockquote>
-          <span class="quote-shipped"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Shipped: location reminders (Pro)</span>
-          <figcaption><span>Fahri Reyhanlı</span><span class="quote-source">Product Hunt</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <!-- PRICING -->
   <section class="section" id="pricing" aria-labelledby="pricing-title">
     <div class="shell">
@@ -538,7 +638,7 @@
             <li>7 Apple Reminders and 7 Apple Calendar saves a month</li>
             <li>Your 7 most recent memos</li>
             <li>Re-Analyze with Cloud AI 7 times a month</li>
-            <li>Talk or type, in 15 recording languages</li>
+            <li>Talk or type, in 16 recording languages</li>
             <li>Repeats, Daily Review, Daily Digest and widgets</li>
             <li>Categories, search and Time Preferences</li>
             <li>Plain text and Markdown sharing</li>
