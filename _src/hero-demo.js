@@ -80,7 +80,7 @@
     // Recording: the ribbon, the clock, the words and Stop.
     wave = document.createElement("canvas");
     wave.className = "film-wave";
-    wave.style.left = u(29); wave.style.top = u(560); wave.style.width = u(742); wave.style.height = u(260);
+    wave.style.left = u(34); wave.style.top = u(527); wave.style.width = u(732); wave.style.height = u(318);
     talk.appendChild(wave);
     waveContext = wave.getContext("2d");
     talk.appendChild(cover(420, 172, 68, 34, "#ebd9d3"));
@@ -121,7 +121,8 @@
 
   // ── The recording ribbon ────────────────────────────────────────────────
   // One sine wave, drawn many times with its phase and height shifted a little each time, so the lines gather
-  // along two edges, like the app's. It swells while words are being said.
+  // along two edges, like the app's. It swells while words are being said. At its widest it reaches 134 above and
+  // below its middle, so the canvas (320 tall, middle at 160) always holds all of it.
   var LINES = 46, STEP = 10, level = 0.6, phase = 0;
 
   function drawWave(dt) {
@@ -144,7 +145,7 @@
     var c = waveContext, k = width / 742, scale = ratio * k;
     c.setTransform(scale, 0, 0, scale, 0, 0);
     c.fillStyle = "#efeee9";
-    c.fillRect(0, 0, 742, 260);
+    c.fillRect(0, 0, 742, 324);
     var fade = c.createLinearGradient(0, 0, 742, 0);
     fade.addColorStop(0, "rgba(209,84,40,0)");
     fade.addColorStop(0.03, "rgba(209,84,40,0)");
@@ -160,7 +161,7 @@
       c.beginPath();
       for (var x = 0; x <= 742; x += STEP) {
         var t = x / 742;
-        var y = 126 + (s - 0.5) * 128 * (0.72 + 0.28 * level)
+        var y = 160 + (s - 0.5) * 128 * (0.72 + 0.28 * level)
           + Math.sin(t * 5.1 + s * 2.7 - 2.5 + phase) * 54 * level
           + Math.sin(t * 2.3 - s * 1.2 - phase * 0.7) * 16 * level;
         if (x) c.lineTo(x, y); else c.moveTo(x, y);
