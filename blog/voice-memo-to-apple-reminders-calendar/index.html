@@ -16,7 +16,7 @@
 
   <!-- Appearance: follows the system unless the visitor picked one (stored by /menu.js) -->
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1f1c1a" media="(prefers-color-scheme: dark)" />
   <script>
     (function (d) {
@@ -28,20 +28,20 @@
           r.setAttribute("data-theme", t);
           r.style.colorScheme = t;
           var m = d.querySelectorAll('meta[name="theme-color"]');
-          for (var i = 0; i < m.length; i++) m[i].setAttribute("content", t === "dark" ? "#1f1c1a" : "#fbf6ef");
+          for (var i = 0; i < m.length; i++) m[i].setAttribute("content", t === "dark" ? "#1f1c1a" : "#faf9f6");
         }
       } catch (e) {}
     })(document);
   </script>
-  <link rel="stylesheet" href="/site.css" />
-  <script src="/menu.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <link rel="stylesheet" href="/assets/site.0211f67c6e.css" />
+  <script src="/assets/menu.33aaa4544d.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Turn a Voice Memo Into Apple Reminders &amp; Calendar Events Automatically" />
   <meta property="og:description" content="One voice note becomes tasks, reminders, and calendar events — written straight into Apple Reminders and Calendar. No typing required." />
   <meta property="og:url" content="https://whisperact.com/blog/voice-memo-to-apple-reminders-calendar/" />
-  <meta property="og:image" content="https://whisperact.com/og.png" />
+  <meta property="og:image" content="https://whisperact.com/social-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Article structured data -->
@@ -52,7 +52,7 @@
     "headline": "How to Turn a Voice Memo Into Apple Reminders and Calendar Events Automatically",
     "description": "Stop manually copying voice memos into Apple Reminders and Calendar. WhisperAct turns one voice note into tasks, reminders, and events automatically.",
     "datePublished": "2026-06-30",
-    "dateModified": "2026-11-29",
+    "dateModified": "2026-12-25",
     "publisher": {
       "@type": "Person",
       "@id": "https://whisperact.com/#developer",
@@ -114,6 +114,7 @@
       <img src="/icon-128.png" width="32" height="32" alt="" />
       <span>WhisperAct</span>
     </a>
+    <a class="btn btn-primary btn-sm header-get" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Download<span class="sr-only"> WhisperAct on the App Store</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-toggle-icon" aria-hidden="true"></span>
       <span class="sr-only">Menu</span>
@@ -166,7 +167,7 @@
           <p class="eyebrow">Guide · June 2026</p>
           <h1>Turn a Voice Memo Into Apple Reminders &amp; Calendar Events — Automatically</h1>
           <p class="dek">Stop copying voice notes into your to-do list by hand. Talk for ten seconds and let one app sort what you said into tasks, reminders, and events — written straight into the Apple apps you already use.</p>
-          <p class="byline">By the WhisperAct team · 5 min read · Updated November 2026</p>
+          <p class="byline">By the WhisperAct team · 5 min read · Updated December 2026</p>
         </div>
         </div>
       </div>
@@ -241,7 +242,7 @@
         <p>One small but deliberate design choice: if you mention a date, WhisperAct treats it as a dated task by default. If you actually want an alert — something you'll be notified about — you have to say so explicitly ("remind me," "alert me"). This avoids the most common failure mode of AI task extraction: turning every passing mention of a date into a noisy notification you didn't ask for.</p>
 
         <h2 id="built-for-how-people-actually-talk">Built for how people actually talk</h2>
-        <p>Most voice-to-task tools are English-only and treat anything else as an edge case. WhisperAct records in 16 languages, including Urdu, Arabic and Chinese, so you’re not limited to English. Recordings in languages other than English are transcribed online, so they need an internet connection. Extracted items come back in the language you spoke, with any English words you mixed in kept exactly as you said them.</p>
+        <p>Most voice-to-task tools are English-only and treat anything else as an edge case. WhisperAct records in 17 languages, including Urdu, Arabic and Chinese, so you’re not limited to English. Recordings in languages other than English are transcribed online, so they need an internet connection. Extracted items come back in the language you spoke, with any English words you mixed in kept exactly as you said them.</p>
 
         <h2 id="no-account-required">No account required</h2>
         <p>WhisperAct doesn't run its own servers for your content and doesn't require an account. Your memos, tasks, and history live on your device, with iCloud sync across your own devices if you have Pro. There's no advertising or cross-app tracking; limited analytics and crash diagnostics exclude memo content.</p>

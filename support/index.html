@@ -16,7 +16,7 @@
 
   <!-- Appearance: follows the system unless the visitor picked one (stored by /menu.js) -->
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1f1c1a" media="(prefers-color-scheme: dark)" />
   <script>
     (function (d) {
@@ -28,13 +28,13 @@
           r.setAttribute("data-theme", t);
           r.style.colorScheme = t;
           var m = d.querySelectorAll('meta[name="theme-color"]');
-          for (var i = 0; i < m.length; i++) m[i].setAttribute("content", t === "dark" ? "#1f1c1a" : "#fbf6ef");
+          for (var i = 0; i < m.length; i++) m[i].setAttribute("content", t === "dark" ? "#1f1c1a" : "#faf9f6");
         }
       } catch (e) {}
     })(document);
   </script>
-  <link rel="stylesheet" href="/site.css" />
-  <script src="/menu.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <link rel="stylesheet" href="/assets/site.0211f67c6e.css" />
+  <script src="/assets/menu.33aaa4544d.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -43,11 +43,11 @@
   <meta property="og:url" content="https://whisperact.com/support/" />
   <meta property="og:title" content="Support · WhisperAct" />
   <meta property="og:description" content="WhisperAct support and FAQ: recording and typing, languages, Apple Reminders and Calendar, plans and Lifetime, privacy, and your data." />
-  <meta property="og:image" content="https://whisperact.com/og.png" />
+  <meta property="og:image" content="https://whisperact.com/social-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Support · WhisperAct" />
   <meta name="twitter:description" content="WhisperAct support and FAQ: recording and typing, languages, Apple Reminders and Calendar, plans and Lifetime, privacy, and your data." />
-  <meta name="twitter:image" content="https://whisperact.com/og.png" />
+  <meta name="twitter:image" content="https://whisperact.com/social-card.jpg" />
 
   <!-- FAQ structured data: keep in step with the visible answers below -->
   <script type="application/ld+json">
@@ -68,7 +68,7 @@
         "name": "What languages does WhisperAct support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can record in 16 languages: English, Urdu (اردو), Arabic (العربية), Spanish, French, Portuguese, German, Greek (Ελληνικά), Turkish, Russian, Indonesian, Italian, Polish, Korean, Japanese (日本語) and Chinese (Mandarin, 简体中文). Choose the language with the language button (for example EN) at the top of the recording screen before you record. English is transcribed by Apple’s speech recognition, on-device on supported devices. The other languages are transcribed online by third-party cloud AI, so they need an internet connection. Tasks, reminders and event titles come back in the language you spoke, with any English words you mixed in kept as you said them. The app’s own screens are in English and Spanish."
+          "text": "You can record in 17 languages: English, Urdu (اردو), Arabic (العربية), Spanish, French, Portuguese, German, Greek (Ελληνικά), Turkish, Russian, Indonesian, Italian, Dutch, Polish, Korean, Japanese (日本語) and Chinese (Mandarin, 简体中文). Choose the language with the language button (for example EN) at the top of the recording screen before you record. English is transcribed by Apple’s speech recognition, on-device on supported devices. The other languages are transcribed online by third-party cloud AI, so they need an internet connection. Tasks, reminders and event titles come back in the language you spoke, with any English words you mixed in kept as you said them. The app’s own screens are in English and Spanish."
         }
       },
       {
@@ -197,6 +197,7 @@
       <img src="/icon-128.png" width="32" height="32" alt="" />
       <span>WhisperAct</span>
     </a>
+    <a class="btn btn-primary btn-sm header-get" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Download<span class="sr-only"> WhisperAct on the App Store</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-toggle-icon" aria-hidden="true"></span>
       <span class="sr-only">Menu</span>
@@ -278,7 +279,7 @@
           <details class="faq-item">
             <summary>What languages does WhisperAct support?</summary>
             <div class="faq-answer">
-              <p>You can record in 16 languages: English, Urdu (<bdi lang="ur">اردو</bdi>), Arabic (<bdi lang="ar">العربية</bdi>), Spanish, French, Portuguese, German, Greek (<span lang="el">Ελληνικά</span>), Turkish, Russian, Indonesian, Italian, Polish, Korean, Japanese (<span lang="ja">日本語</span>) and Chinese (Mandarin, <span lang="zh-Hans">简体中文</span>). Choose the language with the language button (for example <strong>EN</strong>) at the top of the recording screen before you record.</p>
+              <p>You can record in 17 languages: English, Urdu (<bdi lang="ur">اردو</bdi>), Arabic (<bdi lang="ar">العربية</bdi>), Spanish, French, Portuguese, German, Greek (<span lang="el">Ελληνικά</span>), Turkish, Russian, Indonesian, Italian, Dutch, Polish, Korean, Japanese (<span lang="ja">日本語</span>) and Chinese (Mandarin, <span lang="zh-Hans">简体中文</span>). Choose the language with the language button (for example <strong>EN</strong>) at the top of the recording screen before you record.</p>
               <p>English is transcribed by Apple’s speech recognition, on-device on supported devices. The other languages are transcribed online by third-party cloud AI, so they need an internet connection. Tasks, reminders and event titles come back in the language you spoke, with any English words you mixed in kept as you said them. The app’s own screens are in English and Spanish.</p>
             </div>
           </details>

@@ -16,7 +16,7 @@
 
   <!-- Appearance: follows the system unless the visitor picked one (stored by /menu.js) -->
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1f1c1a" media="(prefers-color-scheme: dark)" />
   <script>
     (function (d) {
@@ -28,13 +28,13 @@
           r.setAttribute("data-theme", t);
           r.style.colorScheme = t;
           var m = d.querySelectorAll('meta[name="theme-color"]');
-          for (var i = 0; i < m.length; i++) m[i].setAttribute("content", t === "dark" ? "#1f1c1a" : "#fbf6ef");
+          for (var i = 0; i < m.length; i++) m[i].setAttribute("content", t === "dark" ? "#1f1c1a" : "#faf9f6");
         }
       } catch (e) {}
     })(document);
   </script>
-  <link rel="stylesheet" href="/site.css" />
-  <script src="/menu.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <link rel="stylesheet" href="/assets/site.0211f67c6e.css" />
+  <script src="/assets/menu.33aaa4544d.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -43,11 +43,11 @@
   <meta property="og:url" content="https://whisperact.com/terms/" />
   <meta property="og:title" content="Terms of Use · WhisperAct" />
   <meta property="og:description" content="WhisperAct Terms of Use. Read the terms that govern your use of the WhisperAct iOS application." />
-  <meta property="og:image" content="https://whisperact.com/og.png" />
+  <meta property="og:image" content="https://whisperact.com/social-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Terms of Use · WhisperAct" />
   <meta name="twitter:description" content="WhisperAct Terms of Use. Read the terms that govern your use of the WhisperAct iOS application." />
-  <meta name="twitter:image" content="https://whisperact.com/og.png" />
+  <meta name="twitter:image" content="https://whisperact.com/social-card.jpg" />
 </head>
 <body>
 
@@ -59,6 +59,7 @@
       <img src="/icon-128.png" width="32" height="32" alt="" />
       <span>WhisperAct</span>
     </a>
+    <a class="btn btn-primary btn-sm header-get" href="https://apps.apple.com/us/app/whisperact-voice-task-planner/id6776684339" target="_blank" rel="noopener">Download<span class="sr-only"> WhisperAct on the App Store</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-toggle-icon" aria-hidden="true"></span>
       <span class="sr-only">Menu</span>
