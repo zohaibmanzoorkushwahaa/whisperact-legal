@@ -1,0 +1,7 @@
+# GitHub Pages builds this repository with Jekyll. These documents are for the people and agents who work on
+# the site; without this list Pages publishes them (whisperact.com/CLAUDE.html). Folders that start with an
+# underscore (_src, _tools) are already left out.
+exclude:
+  - AGENTS.md
+  - AI-WORKFLOW.md
+  - CLAUDE.md

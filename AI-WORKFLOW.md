@@ -10,7 +10,9 @@ The agent-specific contracts are [AGENTS.md](AGENTS.md) for Codex and [CLAUDE.md
 
 ## Current repository
 
-WhisperAct.com is a static site published through GitHub Pages. The repository root holds hand-written HTML pages, `menu.js`, images, video, `robots.txt`, `sitemap.xml`, `site.webmanifest`, a search-console verification file, and `CNAME`. Pages use directory routes (`/privacy` → `privacy/index.html`; likewise `/terms`, `/support`, `/blog`, and each `/blog/<slug>`). There is no package manager, build step, or backend. Check the live tree rather than relying on this summary.
+WhisperAct.com is a static site published through GitHub Pages. The repository root holds hand-written HTML pages, `menu.js`, images, video, `robots.txt`, `sitemap.xml`, `site.webmanifest`, a search-console verification file, and `CNAME`. Pages use directory routes (`/privacy` → `privacy/index.html`; likewise `/terms`, `/support`, `/blog`, and each `/blog/<slug>`). There is no package manager or backend. Check the live tree rather than relying on this summary.
+
+Styles and scripts are edited in `_src/` and published under names that change with their contents, so a returning visitor never gets a page with the wrong styles. After editing `_src/`, run `python3 _tools/assets.py`; before a commit, `python3 _tools/assets.py --check` must pass. Pages already in visitors' caches still ask for the previous files, so keep those until the following release. An image that changes gets a new file name for the same reason. `_config.yml` keeps the agent documents off the public site.
 
 The planned sequence is: establish this workflow, migrate the site unchanged to Namecheap shared hosting (cPanel), decide the future frontend/backend technology, then improve design, animation, performance, and selected marketing features. Each step requires its own authorization. Astro, Laravel, and Node.js are options under discussion, not decisions; possible future features are not approved requirements.
 
